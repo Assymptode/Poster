@@ -300,9 +300,13 @@ body {
     writing-mode: vertical-rl;
 }
 
-.court-win {
+.court .court-win {
     left: calc(var(--quarter-line) + var(--stroke));
     bottom: 0;
+    height: auto;
+    min-height: 1.32em;
+    line-height: 1.15;
+    padding-block: 0.06em;
 }
 
 .court-info {
@@ -847,10 +851,9 @@ body {
         right: 0;
     }
 
-    .court-win {
+    .court .court-win {
         left: 0;
-        font-size: min(6.7cqw, 5.15cqh) !important;
-        height: 1.32em !important;
+        font-size: min(6.7cqw, 5.15cqh);
     }
 
     .desktop-period {
@@ -1050,9 +1053,8 @@ body {
         --dot-step: min(6.15cqw, 3.2cqh);
     }
 
-    .court-win {
-        font-size: var(--court-type) !important;
-        height: var(--court-label-height) !important;
+    .court .court-win {
+        font-size: var(--court-type);
     }
 
     .court-info {
