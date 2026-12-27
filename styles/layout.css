@@ -172,10 +172,6 @@ body {
 .court {
     --field-top: min(2.2cqw, 3.8cqh);
     --field-bottom: min(2.2cqw, 3.8cqh);
-    --field-height: calc(100cqh - var(--field-top) - var(--field-bottom));
-    --field-center: calc(var(--field-top) + var(--field-height) / 2);
-    --quarter-line: calc(var(--gutter) + (100cqw - 2 * var(--gutter)) * 0.25);
-    --far-quarter-line: calc(100cqw - var(--quarter-line));
     --court-type: min(2.82cqw, 5cqh);
     --court-label-height: calc(var(--court-type) * 1.04);
     --court-circle: min(14.4cqw, 25.5cqh);
@@ -186,13 +182,17 @@ body {
 .court-grid {
     position: absolute;
     inset: var(--field-top) var(--gutter) var(--field-bottom);
-    border: var(--stroke) solid white;
+    --quarter-line: 25%;
+    --far-quarter-line: 75%;
+    --half-line: 50%;
+    --goal-width: 20.6%;
+    box-shadow: inset 0 0 0 var(--stroke) white;
 }
 
 .court-grid::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: var(--stroke);
     background-image: repeating-linear-gradient(to right,
         transparent 0 calc(var(--dot-step) / 2),
         white calc(var(--dot-step) / 2) calc(var(--dot-step) / 2 + var(--dot-size)),
@@ -203,43 +203,55 @@ body {
         transparent calc(var(--dot-step) / 2 + var(--dot-size)) var(--dot-step));
 }
 
-.court-quarter, .court-half, .court-goal {
+/* Each divider and its neighboring label use the exact same anchor.
+   Single filled rules avoid rounding differences from percentage borders. */
+.court-quarter, .court-half {
     position: absolute;
-    border: var(--stroke) solid white;
+    background: white;
 }
 
 .court-quarter {
-    top: calc(-1 * var(--stroke));
-    bottom: calc(-1 * var(--stroke));
-    width: 25%;
+    top: 0;
+    bottom: 0;
+    width: var(--stroke);
 }
 
-.court-quarter.left, .court-goal.left {
-    left: calc(-1 * var(--stroke));
+.court-quarter.left {
+    left: var(--quarter-line);
 }
 
-.court-quarter.right, .court-goal.right {
-    right: calc(-1 * var(--stroke));
+.court-quarter.right {
+    left: var(--far-quarter-line);
 }
 
 .court-half {
-    left: calc(-1 * var(--stroke));
-    right: calc(-1 * var(--stroke));
-    bottom: calc(-1 * var(--stroke));
-    top: 50%;
+    left: 0;
+    right: 0;
+    top: var(--half-line);
+    height: var(--stroke);
 }
 
 .court-goal {
-    top: 50%;
-    width: 20.6%;
+    position: absolute;
+    border: var(--stroke) solid white;
+    top: var(--half-line);
+    width: var(--goal-width);
     height: 50%;
     transform: translateY(-50%);
+}
+
+.court-goal.left {
+    left: 0;
+}
+
+.court-goal.right {
+    right: 0;
 }
 
 .court-circle, .court-ball {
     position: absolute;
     left: 50%;
-    top: var(--field-center);
+    top: var(--half-line);
     transform: translate(-50%, -50%);
 }
 
@@ -260,32 +272,37 @@ body {
 }
 
 .court-rainy {
-    left: var(--gutter);
-    top: var(--field-top);
+    left: 0;
+    top: 0;
 }
 
 .court-stadium {
-    left: var(--gutter);
-    top: calc(var(--field-center) - var(--court-label-height));
+    left: 0;
+    bottom: calc(100% - var(--half-line));
+    width: var(--goal-width);
+}
+
+.court .court-stadium {
+    font-size: min(var(--court-type), 2.75cqw);
 }
 
 .court-try {
-    right: var(--quarter-line);
-    top: calc(var(--field-center) - var(--court-label-height));
+    right: calc(100% - var(--far-quarter-line));
+    bottom: calc(100% - var(--half-line));
 }
 
-.court-water {
-    left: var(--far-quarter-line);
-    top: var(--field-center);
+.court .court-water {
+    left: calc(var(--far-quarter-line) + var(--stroke));
+    top: calc(var(--half-line) + var(--stroke));
     width: var(--court-label-height);
-    height: auto !important;
+    height: auto;
     padding-block: 0.10em;
     writing-mode: vertical-rl;
 }
 
 .court-win {
-    left: var(--quarter-line);
-    bottom: var(--field-bottom);
+    left: calc(var(--quarter-line) + var(--stroke));
+    bottom: 0;
 }
 
 .court-info {
@@ -779,52 +796,59 @@ body {
     }
 
     .court-quarter {
-        left: calc(-1 * var(--stroke));
-        right: calc(-1 * var(--stroke));
+        left: 0;
+        right: 0;
+        bottom: auto;
         width: auto;
-        height: 25%;
+        height: var(--stroke);
     }
 
     .court-quarter.left {
-        bottom: auto;
+        top: var(--quarter-line);
+        left: 0;
     }
 
     .court-quarter.right {
-        top: auto;
+        top: var(--far-quarter-line);
+        left: 0;
     }
 
     .court-goal {
-        left: 50% !important;
-        right: auto !important;
         width: 55%;
         height: 20%;
         transform: translateX(-50%);
     }
 
     .court-goal.left {
-        top: calc(-1 * var(--stroke));
+        left: 50%;
+        top: 0;
     }
 
     .court-goal.right {
+        left: 50%;
+        right: auto;
         top: auto;
-        bottom: calc(-1 * var(--stroke));
+        bottom: 0;
     }
 
-    .court-stadium {
-        top: calc(var(--field-top) + var(--field-height) / 4);
+    .court .court-stadium {
+        top: var(--quarter-line);
+        bottom: auto;
+        width: max-content;
+        font-size: var(--court-type);
     }
 
     .court-try {
-        right: var(--gutter);
+        right: 0;
     }
 
-    .court-water {
+    .court .court-water {
         left: auto;
-        right: var(--gutter);
+        right: 0;
     }
 
     .court-win {
-        left: var(--gutter);
+        left: 0;
         font-size: min(6.7cqw, 5.15cqh) !important;
         height: 1.32em !important;
     }

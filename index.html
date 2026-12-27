@@ -69,28 +69,28 @@
         </section>
 
         <section class="panel court" aria-label="Спорт под дождём. Испробуй воду, выиграй эту битву">
-            <div class="court-grid" aria-hidden="true">
+            <div class="court-grid">
                 <div class="court-quarter left"></div>
                 <div class="court-quarter right"></div>
                 <div class="court-half"></div>
                 <div class="court-goal left"></div>
                 <div class="court-goal right"></div>
+                <picture class="court-circle">
+                    <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/court-circle-phone.svg">
+                    <source media="(max-aspect-ratio: 1/1)" srcset="assets/court-circle-tablet.svg">
+                    <img src="assets/court-circle.svg" alt="">
+                </picture>
+                <picture class="court-ball">
+                    <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/court-ball-phone.svg">
+                    <source media="(max-aspect-ratio: 1/1)" srcset="assets/court-ball-tablet.svg">
+                    <img src="assets/court-ball.svg" alt="">
+                </picture>
+                <p class="label court-rainy">спорт</p>
+                <p class="label court-stadium">под дождём<span class="desktop-period">.</span></p>
+                <p class="label court-try">испробуй</p>
+                <p class="label court-water">воду</p>
+                <h2 class="label court-win">выиграй эту битву</h2>
             </div>
-            <picture class="court-circle">
-                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/court-circle-phone.svg">
-                <source media="(max-aspect-ratio: 1/1)" srcset="assets/court-circle-tablet.svg">
-                <img src="assets/court-circle.svg" alt="">
-            </picture>
-            <picture class="court-ball">
-                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/court-ball-phone.svg">
-                <source media="(max-aspect-ratio: 1/1)" srcset="assets/court-ball-tablet.svg">
-                <img src="assets/court-ball.svg" alt="">
-            </picture>
-            <p class="label court-rainy">спорт</p>
-            <p class="label court-stadium">под дождём<span class="desktop-period">.</span></p>
-            <p class="label court-try">испробуй</p>
-            <p class="label court-water">воду</p>
-            <h2 class="label court-win">выиграй эту битву</h2>
             <div class="technical court-info first" aria-hidden="true">
                 <span class="court-item-1">STORM SIGNAL 021</span>
                 <span class="court-item-2">VISIBILITY 400M</span>
