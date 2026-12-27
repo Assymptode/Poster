@@ -12,10 +12,6 @@ body {
     font-weight: 400;
 }
 
-html {
-    scroll-snap-type: y mandatory;
-}
-
 .poster {
     width: 100%;
     container-type: inline-size;
@@ -35,7 +31,6 @@ html {
     width: calc(var(--canvas-width) * var(--u));
     height: var(--panel-height);
     margin-block: max(0px, calc((100dvh - var(--panel-height)) / 2));
-    scroll-snap-align: center;
     overflow: hidden;
     background: var(--blue);
 }
