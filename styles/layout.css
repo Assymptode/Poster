@@ -12,16 +12,30 @@ body {
     font-weight: 400;
 }
 
+html {
+    scroll-snap-type: y mandatory;
+}
+
 .poster {
     width: 100%;
     container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .panel {
-    /* The unit scales the active Figma canvas to the viewport width. */
-    --u: calc(100cqw / 1280);
+    /* Fit the Figma canvas to both viewport dimensions, preserving proportions. */
+    --canvas-width: 1280;
+    --canvas-height: 720;
+    --u: min(calc(100cqw / var(--canvas-width)), calc(100dvh / var(--canvas-height)));
+    --panel-height: calc(var(--canvas-height) * var(--u));
     position: relative;
-    height: calc(720 * var(--u));
+    flex: none;
+    width: calc(var(--canvas-width) * var(--u));
+    height: var(--panel-height);
+    margin-block: max(0px, calc((100dvh - var(--panel-height)) / 2));
+    scroll-snap-align: center;
     overflow: hidden;
     background: var(--blue);
 }
@@ -89,7 +103,7 @@ body {
 }
 
 /* First screen */
-.hero { height: calc(800 * var(--u)); }
+.hero { --canvas-height: 800; }
 .hero-top, .hero-bottom {
     --track-width: calc(1843 * var(--u));
     --duration: 50s;
@@ -409,8 +423,10 @@ body {
 
 /* Tablet and phone use portrait compositions from Figma. */
 @media (max-width: 1023px) {
-    .panel, .hero { height: calc(1024 * var(--u));
-    --u: calc(100cqw / 768); }
+    .panel, .hero {
+        --canvas-width: 768;
+        --canvas-height: 1024;
+    }
     .hero-top, .hero-bottom {
         --track-width: max-content;
     --distribution: flex-start;
@@ -632,8 +648,10 @@ body {
 
 /* Phone */
 @media (max-width: 599px) {
-    .panel, .hero { --u: calc(100cqw / 390);
-    height: calc(844 * var(--u)); }
+    .panel, .hero {
+        --canvas-width: 390;
+        --canvas-height: 844;
+    }
     .hero-top, .hero-bottom {
         --gap: calc(58 * var(--u));
     --cycle-gap: calc(58 * var(--u));
