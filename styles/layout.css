@@ -562,7 +562,7 @@ body {
     --track-radius: min(84cqh, 95cqw);
 }
 
-.ticket-lines span {
+.ticket-lane {
     --track-offset: calc(var(--track-index) * var(--track-gap));
     position: absolute;
     top: 0;
@@ -574,10 +574,59 @@ body {
     border-bottom-left-radius: calc(var(--track-radius) - var(--track-offset));
 }
 
-.ticket-lines span:nth-child(1) { --track-index: 0; }
-.ticket-lines span:nth-child(2) { --track-index: 1; }
-.ticket-lines span:nth-child(3) { --track-index: 2; }
-.ticket-lines span:nth-child(4) { --track-index: 3; }
+.ticket-lane:nth-child(1) { --track-index: 0; }
+.ticket-lane:nth-child(2) { --track-index: 1; }
+.ticket-lane:nth-child(3) { --track-index: 2; }
+.ticket-lane:nth-child(4) { --track-index: 3; }
+/* Each ball follows the center of the gap between two concentric lanes. */
+.ticket-ball {
+    --lane-index: 0;
+    --ball-size: calc(var(--track-gap) * 0.62);
+    --lane-x: calc((var(--lane-index) + 0.5) * var(--track-gap) + var(--track-stroke) / 2);
+    --lane-y: calc(100% - var(--lane-x));
+    --lane-radius: calc(var(--track-radius) - var(--lane-x));
+    --race-duration: 5.4s;
+    --race-delay: -0.28s;
+    position: absolute;
+    top: calc(var(--lane-y) - var(--ball-size) / 2);
+    right: calc(var(--ball-size) * (2 - var(--lane-index) * 0.5));
+    width: var(--ball-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.ticket-ball:nth-last-child(2) {
+    --lane-index: 1;
+    --race-duration: 5.7s;
+    --race-delay: -0.20s;
+}
+
+.ticket-ball:last-child {
+    --lane-index: 2;
+    --race-duration: 6s;
+    --race-delay: -0.12s;
+}
+
+@supports (offset-path: shape(from 0 0, line to 100% 100%)) {
+    .ticket-ball {
+        inset: 0 auto auto 0;
+        offset-path: shape(
+            from calc(100% + var(--ball-size)) var(--lane-y),
+            line to var(--track-radius) var(--lane-y),
+            arc to var(--lane-x) calc(100% - var(--track-radius)) of var(--lane-radius) cw,
+            line to var(--lane-x) calc(-1 * var(--ball-size))
+        );
+        offset-rotate: 0deg;
+        offset-distance: calc(var(--ball-size) * (3 - var(--lane-index) * 0.5));
+        animation: ticket-race var(--race-duration) linear var(--race-delay) infinite;
+    }
+}
+
+@keyframes ticket-race {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
 
 .ticket-field {
     align-self: center;
@@ -1200,7 +1249,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker, .tennis-ball, .tennis-ball img, .racket img {
+    .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball {
         animation: none;
     }
 }
