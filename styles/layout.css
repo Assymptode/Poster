@@ -408,12 +408,12 @@ body {
 
 .tennis-ball img {
     transform-origin: center;
-    animation: ball-spin calc(var(--rally-duration) / 3) linear infinite;
+    animation: ball-spin calc(var(--rally-duration) / 2) linear infinite alternate;
 }
 
 @keyframes ball-spin {
     from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    to { transform: rotate(540deg); }
 }
 /* Horizontal speed stays nonzero at the apex. Vertical speed decreases to
    zero on ascent and increases under gravity on descent. */
