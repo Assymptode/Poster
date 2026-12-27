@@ -406,6 +406,15 @@ body {
         ball-depth var(--rally-duration) ease-in-out infinite;
 }
 
+.tennis-ball img {
+    transform-origin: center;
+    animation: ball-spin calc(var(--rally-duration) / 3) linear infinite;
+}
+
+@keyframes ball-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
 /* Horizontal speed stays nonzero at the apex. Vertical speed decreases to
    zero on ascent and increases under gravity on descent. */
 @keyframes ball-flight-x {
@@ -1153,7 +1162,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker, .tennis-ball, .racket img {
+    .ticker, .tennis-ball, .tennis-ball img, .racket img {
         animation: none;
     }
 }
