@@ -3,7 +3,9 @@
     --white: #fff;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     background: var(--blue);
@@ -14,31 +16,20 @@ body {
 
 .poster {
     width: 100%;
-    container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
+/* Every composition fills the viewport. Container units measure its actual
+   width and height independently, including short and ultrawide windows. */
 .panel {
-    /* Fit the Figma canvas to both viewport dimensions, preserving proportions. */
-    --canvas-width: 1280;
-    --canvas-height: 720;
-    --u: min(calc(100cqw / var(--canvas-width)), calc(100dvh / var(--canvas-height)));
-    --panel-height: calc(var(--canvas-height) * var(--u));
+    --gutter: min(2.1cqw, 3.8cqh);
+    --small-type: min(0.94cqw, 1.65cqh);
+    --stroke: min(0.22cqw, 0.4cqh);
     position: relative;
-    flex: none;
-    width: calc(var(--canvas-width) * var(--u));
-    height: var(--panel-height);
-    margin-block: max(0px, calc((100dvh - var(--panel-height)) / 2));
+    container-type: size;
+    width: 100%;
+    height: 100dvh;
     overflow: hidden;
     background: var(--blue);
-}
-
-.panel picture,
-.panel > img {
-    position: absolute;
-    display: block;
 }
 
 .panel picture img {
@@ -47,20 +38,34 @@ body {
     height: auto;
 }
 
-.technical, .ticker {
-    position: absolute;
+.label {
     display: flex;
     align-items: center;
-    white-space: nowrap;
+    width: max-content;
+    color: var(--blue);
+    background: var(--white);
     font-weight: 700;
-    line-height: 1.2;
-    font-size: calc(12 * var(--u));
+    line-height: 1.1;
 }
 
-.technical { justify-content: space-between; }
+.technical, .ticker {
+    font-size: var(--small-type);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
 
-/* Two identical cycles allow the text to move without a visible jump. */
+.technical {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Each track contains two identical cycles for seamless horizontal motion. */
 .ticker {
+    --ticker-gap: min(10cqw, 18cqh);
+    position: absolute;
+    display: flex;
     width: max-content;
     animation: ticker-left var(--duration, 42s) linear infinite;
 }
@@ -69,13 +74,16 @@ body {
     display: flex;
     flex: none;
     align-items: center;
-    justify-content: var(--distribution, space-between);
-    gap: var(--gap, 0px);
-    width: var(--track-width, max-content);
-    margin-right: var(--cycle-gap, calc(120 * var(--u)));
+    justify-content: space-between;
+    width: max-content;
+    min-width: 140cqw;
+    gap: var(--ticker-gap);
+    margin-right: var(--ticker-gap);
 }
 
-.ticker-cycle span { flex: none; }
+.ticker-cycle span {
+    flex: none;
+}
 
 @keyframes ticker-left {
     from { transform: translateX(0); }
@@ -87,762 +95,992 @@ body {
     to { transform: translateX(0); }
 }
 
-.label {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-    background: var(--white);
-    color: var(--blue);
-    font-weight: 700;
+/* First screen: the title, ball and stadium have independent anchors. */
+.hero {
+    --hero-inset: max(0px, calc((100cqw - 180cqh) / 5));
 }
-
-/* First screen */
-.hero { --canvas-height: 800; }
 .hero-top, .hero-bottom {
-    --track-width: calc(1843 * var(--u));
     --duration: 50s;
+    left: -20cqw;
+    z-index: 3;
 }
-.hero-top { left: calc(-258.19 * var(--u));
-    top: 0; animation-name: ticker-right; z-index: 2; }
-.hero-bottom { left: calc(-281 * var(--u));
-    bottom: 0; z-index: 2; }
-.basketball { position: absolute; overflow: hidden;
-    left: calc(506 * var(--u));
-    top: calc(18.698 * var(--u));
-    width: calc(750.447 * var(--u));
-    height: calc(762.605 * var(--u)); }
-.basketball .basketball-art { left: calc(-29.6 * var(--u));
-    top: calc(5.144 * var(--u));
-    width: calc(811.806 * var(--u)); }
-.hero-title span {
+
+.hero-top {
+    top: 0;
+    animation-name: ticker-right;
+}
+
+.hero-bottom {
+    bottom: 0;
+}
+
+.hero-title {
+    --title-size: min(12.1cqw, 24cqh, calc(19.4cqh + var(--hero-inset) * 0.3));
     position: absolute;
+    top: 3cqh;
+    left: var(--hero-inset);
+    z-index: 2;
     display: flex;
-    align-items: center;
-    border: calc(5 * var(--u)) solid var(--blue);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.7cqh;
+    font-size: var(--title-size);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.10em;
+}
+
+.hero-title span {
+    display: block;
+    width: max-content;
+    padding: 0.025em 0.10em 0.04em;
+    border: 0.03em solid var(--blue);
     color: var(--blue);
     background: var(--white);
-    font-size: calc(154.862 * var(--u));
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.10em;
-    padding-left: calc(11 * var(--u));
 }
-.hero-title span:first-child { left: calc(0 * var(--u));
-    top: calc(19 * var(--u));
-    width: calc(440 * var(--u));
-    height: calc(151 * var(--u)); }
-.hero-title span:last-child { left: calc(23 * var(--u));
-    top: calc(187 * var(--u));
-    width: calc(631 * var(--u));
-    height: calc(151 * var(--u)); }
-.stadium { left: calc(28 * var(--u));
-    top: calc(610 * var(--u));
-    width: calc(419.999 * var(--u)); }
 
-/* Second screen */
+.hero-title span + span {
+    margin-left: 1.8cqw;
+}
+
+.basketball {
+    position: absolute;
+    right: calc(1.8cqw + var(--hero-inset));
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(59cqw, 94cqh);
+    aspect-ratio: 750.447 / 762.605;
+    overflow: hidden;
+}
+
+.basketball-art {
+    position: absolute;
+    left: -3.94%;
+    top: 0.67%;
+    width: 108.18%;
+}
+
+.stadium {
+    position: absolute;
+    bottom: 7cqh;
+    left: calc(var(--gutter) + var(--hero-inset));
+    width: min(33cqw, 52.5cqh);
+}
+
+/* Second screen: the court stretches to its available area; the court lines
+   and labels share a coordinate system based on the court's actual bounds. */
+.court {
+    --field-top: min(2.2cqw, 3.8cqh);
+    --field-bottom: min(2.2cqw, 3.8cqh);
+    --field-height: calc(100cqh - var(--field-top) - var(--field-bottom));
+    --field-center: calc(var(--field-top) + var(--field-height) / 2);
+    --quarter-line: calc(var(--gutter) + (100cqw - 2 * var(--gutter)) * 0.25);
+    --far-quarter-line: calc(100cqw - var(--quarter-line));
+    --court-type: min(2.82cqw, 5cqh);
+    --court-label-height: calc(var(--court-type) * 1.04);
+    --court-circle: min(14.4cqw, 25.5cqh);
+    --dot-step: min(1.875cqw, 3.33cqh);
+    --dot-size: calc(var(--dot-step) / 6);
+}
+
 .court-grid {
     position: absolute;
-    left: calc(26 * var(--u));
-    top: calc(27.333 * var(--u));
-    width: calc(1228 * var(--u));
-    height: calc(665.333 * var(--u));
-    border: calc(2.667 * var(--u)) solid var(--white);
+    inset: var(--field-top) var(--gutter) var(--field-bottom);
+    border: var(--stroke) solid white;
 }
+
 .court-grid::before {
     content: "";
     position: absolute;
     inset: 0;
     background-image: repeating-linear-gradient(to right,
-        transparent 0 calc(10 * var(--u)),
-        white calc(10 * var(--u)) calc(14 * var(--u)),
-        transparent calc(14 * var(--u)) calc(24 * var(--u)));
+        transparent 0 calc(var(--dot-step) / 2),
+        white calc(var(--dot-step) / 2) calc(var(--dot-step) / 2 + var(--dot-size)),
+        transparent calc(var(--dot-step) / 2 + var(--dot-size)) var(--dot-step));
     mask-image: repeating-linear-gradient(to bottom,
-        transparent 0 calc(16 * var(--u)),
-        black calc(16 * var(--u)) calc(20 * var(--u)),
-        transparent calc(20 * var(--u)) calc(24 * var(--u)));
+        transparent 0 calc(var(--dot-step) / 2),
+        black calc(var(--dot-step) / 2) calc(var(--dot-step) / 2 + var(--dot-size)),
+        transparent calc(var(--dot-step) / 2 + var(--dot-size)) var(--dot-step));
 }
+
 .court-quarter, .court-half, .court-goal {
     position: absolute;
-    border: calc(2.667 * var(--u)) solid white;
+    border: var(--stroke) solid white;
 }
+
 .court-quarter {
-    top: calc(-2.667 * var(--u));
-    bottom: calc(-2.667 * var(--u));
-    width: calc(307 * var(--u));
+    top: calc(-1 * var(--stroke));
+    bottom: calc(-1 * var(--stroke));
+    width: 25%;
 }
-.court-quarter.left, .court-goal.left { left: calc(-2.667 * var(--u)); }
-.court-quarter.right, .court-goal.right { right: calc(-2.667 * var(--u)); }
+
+.court-quarter.left, .court-goal.left {
+    left: calc(-1 * var(--stroke));
+}
+
+.court-quarter.right, .court-goal.right {
+    right: calc(-1 * var(--stroke));
+}
+
 .court-half {
-    left: calc(-2.667 * var(--u));
-    right: calc(-2.667 * var(--u));
+    left: calc(-1 * var(--stroke));
+    right: calc(-1 * var(--stroke));
+    bottom: calc(-1 * var(--stroke));
     top: 50%;
-    bottom: calc(-2.667 * var(--u));
 }
+
 .court-goal {
     top: 50%;
+    width: 20.6%;
+    height: 50%;
     transform: translateY(-50%);
-    width: calc(253.333 * var(--u));
-    height: calc(332.667 * var(--u));
 }
+
 .court-circle, .court-ball {
+    position: absolute;
     left: 50%;
-    top: 50%;
+    top: var(--field-center);
     transform: translate(-50%, -50%);
 }
-.court-circle { width: calc(184 * var(--u)); }
-.court-ball { width: calc(34.667 * var(--u)); }
-.court .label { font-size: calc(36 * var(--u));
-    line-height: 1; }
-.court-rainy { left: calc(26 * var(--u));
-    top: calc(28 * var(--u));
-    width: calc(130 * var(--u));
-    height: calc(34 * var(--u));
-    padding-left: calc(6 * var(--u)); }
-.court-stadium { left: calc(26 * var(--u));
-    top: calc(327 * var(--u));
-    width: calc(253 * var(--u));
-    height: calc(34 * var(--u));
-    padding-left: calc(8 * var(--u)); }
-.court-try { left: calc(771 * var(--u));
-    top: calc(327 * var(--u));
-    width: calc(179 * var(--u));
-    height: calc(34 * var(--u));
-    padding-left: calc(2 * var(--u)); }
-.court-water {
-    left: calc(950 * var(--u));
-    top: calc(362 * var(--u));
-    width: calc(34 * var(--u));
-    height: calc(95 * var(--u));
-    writing-mode: vertical-rl;
-    justify-content: center;
-}
-.court-win { left: calc(333 * var(--u));
-    top: calc(654 * var(--u));
-    width: calc(352 * var(--u));
-    height: calc(38 * var(--u));
-    padding-left: calc(6 * var(--u)); }
-.court-info { left: calc(26.667 * var(--u));
-    width: calc(1228.667 * var(--u));
-    font-size: calc(8 * var(--u)); }
-.court-info.first { top: calc(696 * var(--u)); }
-.court-info.second { top: calc(708 * var(--u)); }
 
-/* Third screen */
+.court-circle {
+    width: var(--court-circle);
+}
+
+.court-ball {
+    width: calc(var(--court-circle) * 0.188);
+}
+
+.court .label {
+    position: absolute;
+    font-size: var(--court-type);
+    height: var(--court-label-height);
+    padding-inline: 0.16em;
+    white-space: nowrap;
+}
+
+.court-rainy {
+    left: var(--gutter);
+    top: var(--field-top);
+}
+
+.court-stadium {
+    left: var(--gutter);
+    top: calc(var(--field-center) - var(--court-label-height));
+}
+
+.court-try {
+    right: var(--quarter-line);
+    top: calc(var(--field-center) - var(--court-label-height));
+}
+
+.court-water {
+    left: var(--far-quarter-line);
+    top: var(--field-center);
+    width: var(--court-label-height);
+    height: auto !important;
+    padding-block: 0.10em;
+    writing-mode: vertical-rl;
+}
+
+.court-win {
+    left: var(--quarter-line);
+    bottom: var(--field-bottom);
+}
+
+.court-info {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    overflow: hidden;
+    font-size: min(0.68cqw, 1.15cqh);
+}
+
+.court-info.first {
+    bottom: calc(var(--field-bottom) * 0.54);
+}
+
+.court-info.second {
+    bottom: calc(var(--field-bottom) * 0.10);
+}
+
+/* Third screen: rain pitch is derived from the available height. Text lives
+   in the same interval grid, so every line stays inside a rain gap. */
+.tennis {
+    --rain-rows: 6;
+    --rain-inset: 1.8cqh;
+    --rain-pitch: calc((100cqh - 2 * var(--rain-inset)) / var(--rain-rows));
+    --rain-step: calc(var(--rain-pitch) * 0.53);
+    --rain-stroke: min(0.17cqw, 0.25cqh);
+    --rain-type: min(1.25cqw, 2.25cqh);
+}
+
 .rain {
     position: absolute;
-    inset: calc(13 * var(--u)) 0;
-    background-image: repeating-linear-gradient(118deg,
-        transparent 0 calc(39 * var(--u)),
-        white calc(39 * var(--u)) calc(41 * var(--u)),
-        transparent calc(41 * var(--u)) calc(55 * var(--u)));
-    background-size: calc(62 * var(--u)) calc(118 * var(--u));
+    inset: var(--rain-inset) 0;
+    background-image: linear-gradient(118deg,
+        transparent calc(50% - var(--rain-stroke) / 2),
+        white calc(50% - var(--rain-stroke) / 2)
+              calc(50% + var(--rain-stroke) / 2),
+        transparent calc(50% + var(--rain-stroke) / 2));
+    background-size: var(--rain-step) var(--rain-pitch);
     mask-image: repeating-linear-gradient(to bottom,
-        black 0 calc(86 * var(--u)), transparent calc(86 * var(--u)) calc(118 * var(--u)));
+        black 0 calc(var(--rain-pitch) * 0.73),
+        transparent calc(var(--rain-pitch) * 0.73) var(--rain-pitch));
 }
+
 .tennis-info {
-    --track-width: calc(2457.333 * var(--u));
-    --cycle-gap: calc(160 * var(--u));
     --duration: 55s;
-    font-size: calc(16 * var(--u));
+    --ticker-gap: min(12cqw, 18cqh);
+    top: calc(var(--rain-inset) + var(--rain-pitch) * (var(--row) + 0.865) - var(--rain-type) * 0.6);
+    left: -32cqw;
+    font-size: var(--rain-type);
     animation-name: ticker-right;
 }
-.tennis-weather, .tennis-match, .tennis-monitoring { display: none; }
-.tennis-session { left: calc(-854 * var(--u));
-    top: calc(106 * var(--u)); }
-.tennis-codes { left: calc(-1026 * var(--u));
-    top: calc(225 * var(--u)); }
-.tennis-surface { left: calc(-1206 * var(--u));
-    top: calc(341 * var(--u)); }
-.tennis-traction { left: calc(-1049 * var(--u));
-    top: calc(460 * var(--u)); }
-.tennis-location { left: calc(-910 * var(--u));
-    top: calc(579 * var(--u)); }
-.racket-left { left: calc(194.2315 * var(--u));
-    top: calc(360.1545 * var(--u));
-    width: calc(225.837 * var(--u));
-    transform: translate(-50%, -50%) rotate(-20.09deg); }
-.racket-right { left: calc(1077.628 * var(--u));
-    top: calc(366.6365 * var(--u));
-    width: calc(228.624 * var(--u));
-    transform: translate(-50%, -50%) rotate(-159.91deg) scaleY(-1); }
-.tennis-ball { left: calc(640 * var(--u));
-    top: calc(133 * var(--u));
-    width: calc(89.712 * var(--u)); }
 
-/* Fourth screen */
+.tennis-session { --row: 0; left: -26cqw; }
+.tennis-codes { --row: 1; left: -31cqw; animation-name: ticker-left; }
+.tennis-surface { --row: 2; left: -34cqw; }
+.tennis-traction { --row: 3; left: -29cqw; animation-name: ticker-left; }
+.tennis-location { --row: 4; left: -26cqw; }
+
+.tennis-weather, .tennis-match, .tennis-monitoring {
+    display: none;
+}
+
+.racket {
+    position: absolute;
+    z-index: 1;
+    width: min(18cqw, 31.5cqh);
+}
+
+.racket-left {
+    left: 15%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-20.09deg);
+}
+
+.racket-right {
+    left: 84%;
+    top: 51%;
+    transform: translate(-50%, -50%) rotate(-159.91deg) scaleY(-1);
+}
+
+.tennis-ball {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 18.5%;
+    width: min(7cqw, 12.5cqh);
+}
+
+/* Fourth screen: the ticket is a content grid, and the remaining space is
+   distributed among six rows of arrows. */
+.admission {
+    --ticket-type: min(2.4cqw, 4.25cqh);
+    --ticket-title-size: min(4cqw, 7cqh);
+    --ticket-stamp-size: min(2.15cqw, 3.85cqh);
+    --ticket-padding: min(3.2cqw, 5.4cqh);
+    --arrow-size: min(2.35cqw, 4.8cqh);
+    --arrow-gap: min(2.8cqw, 6cqh);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: min(1.5cqh, 1.2cqw) var(--gutter) min(2.2cqh, 1.1cqw);
+}
+
 .ticket {
-    position: absolute; overflow: hidden;
-    left: calc(32 * var(--u));
-    top: calc(11 * var(--u));
-    width: calc(1217 * var(--u));
-    height: calc(378 * var(--u));
-    border: calc(5.679 * var(--u)) solid white;
+    position: relative;
+    flex: 0 0 54%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr 1fr;
+    column-gap: min(12cqw, 16cqh);
+    padding: var(--ticket-padding);
+    border: min(0.45cqw, 0.8cqh) solid white;
+    overflow: hidden;
 }
+
+.ticket-title, .ticket-stamp, .ticket-field {
+    position: relative;
+    z-index: 1;
+}
+
 .ticket-title {
-    left: calc(34.071 * var(--u));
-    top: calc(29.529 * var(--u));
-    width: calc(183.991 * var(--u));
-    height: calc(54.516 * var(--u));
-    font-size: calc(50.317 * var(--u));
-    padding-left: calc(4.469 * var(--u));
-    line-height: 1.1;
+    grid-area: 1 / 1;
+    align-self: start;
+    font-size: var(--ticket-title-size);
+    padding: 0.02em 0.10em;
 }
+
 .ticket-stamp {
-    position: absolute;
-    left: calc(963.321 * var(--u));
-    top: calc(27.64 * var(--u));
-    width: calc(221.474 * var(--u));
-    height: calc(56.818 * var(--u));
-    border: calc(3.05 * var(--u)) solid white;
-    display: grid; place-items: center;
-    font-size: calc(27.446 * var(--u)); font-weight: 700;
+    grid-area: 1 / 2;
+    justify-self: end;
+    align-self: start;
+    padding: 0.42em 1.1em;
+    border: min(0.24cqw, 0.43cqh) solid white;
+    font-size: var(--ticket-stamp-size);
+    font-weight: 700;
+    white-space: nowrap;
+    line-height: 1;
 }
-.ticket-lines img { position: absolute;
-    height: auto; }
-.ticket-lines img:nth-child(1) { left: calc(461.114 * var(--u));
-    top: calc(-10.79 * var(--u));
-    width: calc(748.708 * var(--u)); }
-.ticket-lines img:nth-child(2) { left: calc(443.508 * var(--u));
-    top: calc(-10.79 * var(--u));
-    width: calc(766.313 * var(--u)); }
-.ticket-lines img:nth-child(3) { left: calc(425.617 * var(--u));
-    top: calc(-13.679 * var(--u));
-    width: calc(784.704 * var(--u)); }
-.ticket-lines img:nth-child(4) { left: calc(409.437 * var(--u));
-    top: calc(-11.357 * var(--u));
-    width: calc(801.383 * var(--u)); }
-.ticket-track { display: none !important; }
+
+.ticket-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ticket-lines img {
+    position: absolute;
+    height: auto;
+}
+
+.ticket-lines img:nth-child(1) { right: 0; top: -3%; width: min(62%, 104cqh); }
+.ticket-lines img:nth-child(2) { right: 0; top: -3%; width: min(63.5%, 106.5cqh); }
+.ticket-lines img:nth-child(3) { right: 0; top: -3%; width: min(65%, 109cqh); }
+.ticket-lines img:nth-child(4) { right: 0; top: -3%; width: min(66.5%, 111cqh); }
+
+.ticket-track {
+    display: none;
+    position: absolute;
+    pointer-events: none;
+}
+
 .ticket-field {
-    position: absolute;
-    font-size: calc(30.495 * var(--u)); font-weight: 500;
-    line-height: 1.15;
-    padding-bottom: calc(29 * var(--u));
-    border-bottom: calc(2.287 * var(--u)) solid white;
+    align-self: center;
+    min-width: 0;
+    font-size: var(--ticket-type);
+    font-weight: 500;
+    line-height: 1.1;
+    padding-bottom: min(2.4cqw, 4cqh);
+    border-bottom: min(0.18cqw, 0.32cqh) solid white;
 }
-.ticket-sport { left: calc(40.059 * var(--u));
-    top: calc(133.074 * var(--u));
-    width: calc(823.372 * var(--u)); }
-.ticket-class { left: calc(40.059 * var(--u));
-    top: calc(241.334 * var(--u));
-    width: calc(503.171 * var(--u)); }
-.ticket-date { left: calc(836.321 * var(--u));
-    top: calc(241.321 * var(--u));
-    width: calc(274.457 * var(--u)); }
+
+.ticket-sport {
+    grid-area: 2 / 1 / 3 / -1;
+    width: 78%;
+}
+
+.ticket-class {
+    grid-area: 3 / 1;
+    width: 86%;
+}
+
+.ticket-date {
+    grid-area: 3 / 2;
+    width: 83%;
+}
+
+.arrows {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    padding-top: 1.8cqh;
+}
+
 .arrows div {
-    position: absolute;
-    width: calc(1333 * var(--u));
     display: flex;
     align-items: center;
-    gap: calc(54.756 * var(--u));
+    justify-content: space-between;
+    gap: var(--arrow-gap);
 }
+
+.arrows div:nth-child(even) {
+    transform: translateX(calc(var(--arrow-gap) / 2));
+}
+
 .arrows span {
-    display: block;
-    flex: none;
-    width: calc(30 * var(--u));
-    height: calc(34.7143 * var(--u));
+    flex: 0 0 var(--arrow-size);
+    aspect-ratio: 30 / 34.7143;
     background: url("../assets/arrow-desktop.svg") center / contain no-repeat;
 }
-.arrows div:nth-child(1) { left: calc(-53 * var(--u));
-    top: calc(409 * var(--u)); }
-.arrows div:nth-child(2) { left: calc(2 * var(--u));
-    top: calc(460 * var(--u));
-    gap: calc(54 * var(--u)); }
-.arrows div:nth-child(3) { left: calc(36 * var(--u));
-    top: calc(510 * var(--u)); }
-.arrows div:nth-child(4) { left: calc(-6 * var(--u));
-    top: calc(565 * var(--u)); }
-.arrows div:nth-child(5) { left: calc(-41 * var(--u));
-    top: calc(616 * var(--u)); }
-.arrows div:nth-child(6) { left: calc(2 * var(--u));
-    top: calc(667 * var(--u)); }
 
-/* Fifth screen */
+/* Fifth screen: slogans are content-sized flex groups with their symbols.
+   The shoe is sized independently, while the caution band spans the panel. */
+.energy {
+    --energy-type: min(2.66cqw, 4.75cqh);
+    --energy-label-height: calc(var(--energy-type) * 1.5);
+    --energy-top: 8.3cqh;
+    --energy-bottom: 14.5cqh;
+    --contact-type: min(0.94cqw, 1.67cqh);
+}
+
+.energy-heading, .energy-ending {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.46em;
+    font-size: var(--energy-type);
+    z-index: 1;
+}
+
+.energy-heading {
+    top: var(--energy-top);
+    left: var(--gutter);
+}
+
+.energy-ending {
+    right: var(--gutter);
+    bottom: var(--energy-bottom);
+}
+
 .energy-title, .energy-end {
-    font-size: calc(34 * var(--u));
-    line-height: 1;
-    display: grid;
-    place-items: center;
+    font-size: inherit;
+    min-height: var(--energy-label-height);
+    padding-inline: 0.28em;
+    white-space: nowrap;
 }
-.energy-title { left: calc(30 * var(--u));
-    top: calc(60 * var(--u));
-    width: calc(401 * var(--u));
-    height: calc(51 * var(--u)); }
-.energy-end { left: calc(961 * var(--u));
-    top: calc(564 * var(--u));
-    width: calc(275 * var(--u));
-    height: calc(51 * var(--u)); }
-.rain-symbol { left: calc(447.39 * var(--u));
-    top: calc(62.84 * var(--u));
-    width: calc(39.9734 * var(--u)); }
-.energy-symbol { left: calc(925.626 * var(--u));
-    top: calc(564.921 * var(--u));
-    width: calc(23.6667 * var(--u)); }
-.shoe-pattern { left: calc(223 * var(--u));
-    top: calc(132 * var(--u));
-    width: calc(833 * var(--u)); }
-.shoe-outline { left: calc(265 * var(--u));
-    top: calc(155 * var(--u));
-    width: calc(781.264 * var(--u)); }
-.shoe-mobile { display: none !important; }
+
+.rain-symbol {
+    width: 1.18em;
+    flex: none;
+}
+
+.energy-symbol {
+    width: 0.72em;
+    order: -1;
+    flex: none;
+}
+
+.shoe-desktop {
+    position: absolute;
+    left: 50%;
+    top: 47.15%;
+    width: min(65cqw, 115.7cqh);
+    aspect-ratio: 833 / 415;
+    transform: translate(-50%, -50%);
+}
+
+.shoe-desktop img {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.shoe-pattern {
+    inset: 0;
+    width: 100%;
+}
+
+.shoe-outline {
+    left: 5.04%;
+    top: 5.54%;
+    width: 93.79%;
+}
+
+.shoe-mobile {
+    display: none;
+    position: absolute;
+}
+
 .contact {
+    position: absolute;
+    left: var(--gutter);
+    bottom: var(--energy-bottom);
+    display: flex;
+    flex-direction: column;
+    font-size: var(--contact-type);
+    line-height: 1.2;
     font-weight: 700;
-    font-size: calc(12 * var(--u));
-    line-height: calc(15 * var(--u));
 }
-.contact span { position: absolute; white-space: nowrap; }
-.contact .site { left: calc(22 * var(--u));
-    top: calc(586 * var(--u)); }
-.contact .address { left: calc(22 * var(--u));
-    top: calc(600 * var(--u)); }
+
 .caution {
     position: absolute;
-    left: calc(0 * var(--u));
-    top: calc(670 * var(--u));
-    height: calc(31 * var(--u));
-    width: 100%;
+    left: 0;
+    right: 0;
+    bottom: 2.6cqh;
+    height: min(4.3cqh, 3.2cqw);
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--white);
     color: var(--blue);
-    background: white;
 }
+
 .caution-track {
-    --track-width: calc(1794.667 * var(--u));
-    --cycle-gap: 0px;
     --duration: 43s;
-    left: calc(-17 * var(--u));
-    top: 50%;
-    margin-top: calc(-9.5 * var(--u));
-    font-size: calc(16 * var(--u));
-    line-height: 1.2;
+    --ticker-gap: min(4cqw, 6cqh);
+    left: -2cqw;
+    font-size: min(1.25cqw, 2.25cqh);
 }
 
-/* Tablet and phone use portrait compositions from Figma. */
-@media (max-width: 1023px) {
-    .panel, .hero {
-        --canvas-width: 768;
-        --canvas-height: 1024;
+.caution-track .ticker-cycle {
+    min-width: 0;
+    justify-content: flex-start;
+}
+
+/* A narrow landscape window has less room for secondary technical labels. */
+@media (max-width: 850px) and (orientation: landscape) {
+    .court-info .court-item-3, .court-info .court-item-5,
+    .court-info .court-item-7 {
+        display: none;
     }
+
+    .arrows span:nth-child(n+11) {
+        display: none;
+    }
+}
+
+/* Portrait composition: headings and sporting objects are arranged vertically.
+   The same formulas work for a square window as well as a tall tablet. */
+@media (max-aspect-ratio: 1/1) {
+    .panel {
+        --gutter: min(4.2cqw, 4.8cqh);
+        --small-type: min(1.56cqw, 1.65cqh);
+        --stroke: min(0.32cqw, 0.3cqh);
+    }
+
     .hero-top, .hero-bottom {
-        --track-width: max-content;
-    --distribution: flex-start;
-    --gap: calc(102 * var(--u));
-    --cycle-gap: calc(102 * var(--u));
+        --ticker-gap: min(13.3cqw, 12.5cqh);
+        left: -31cqw;
     }
-    .hero-top { left: calc(-243.29 * var(--u));
-    top: 0; }
-    .hero-bottom { left: calc(-259.9 * var(--u));
-    bottom: calc(13 * var(--u)); }
-    .basketball { left: calc(126 * var(--u));
-    top: calc(250 * var(--u));
-    width: calc(610 * var(--u));
-    height: calc(619.882 * var(--u)); }
-    .basketball .basketball-art { left: calc(-24.06 * var(--u));
-    top: calc(4.181 * var(--u));
-    width: calc(659.877 * var(--u)); }
-    .hero-title span {
-        font-size: calc(133 * var(--u));
-    border-width: calc(3 * var(--u));
-    padding-left: calc(9 * var(--u));
-    }
-    .hero-title span:first-child { left: calc(32 * var(--u));
-    top: calc(53 * var(--u));
-    width: calc(370 * var(--u));
-    height: calc(161 * var(--u)); }
-    .hero-title span:last-child { left: calc(50 * var(--u));
-    top: calc(222 * var(--u));
-    width: calc(541 * var(--u));
-    height: calc(161 * var(--u)); }
-    .stadium { left: calc(32 * var(--u));
-    top: calc(883 * var(--u));
-    width: calc(310.001 * var(--u)); }
 
-    .court-grid { left: calc(32 * var(--u));
-    top: calc(39 * var(--u));
-    width: calc(704 * var(--u));
-    height: calc(915 * var(--u));
-    border-width: calc(2.4 * var(--u)); }
-    .court-quarter, .court-half, .court-goal { border-width: calc(2.4 * var(--u)); }
-    .court-quarter { left: calc(-2.4 * var(--u));
-    right: calc(-2.4 * var(--u));
-    width: auto;
-    height: 25%; }
-    .court-quarter.left { top: calc(-2.4 * var(--u));
-    bottom: auto; }
-    .court-quarter.right { top: auto;
-    bottom: calc(-2.4 * var(--u)); }
-    .court-half { left: calc(-2.4 * var(--u));
-    right: calc(-2.4 * var(--u));
-    bottom: calc(-2.4 * var(--u)); }
+    .hero-bottom {
+        bottom: 1.3cqh;
+    }
+
+    .hero-title {
+        --title-size: min(17.3cqw, 13cqh);
+        top: 5.2cqh;
+        left: var(--gutter);
+        gap: 0.8cqh;
+    }
+
+    .hero-title span + span {
+        margin-left: 2.3cqw;
+    }
+
+    .basketball {
+        left: 56%;
+        right: auto;
+        top: 54.7%;
+        width: min(79.4cqw, 60.5cqh);
+        transform: translate(-50%, -50%);
+    }
+
+    .stadium {
+        bottom: 4.1cqh;
+        left: var(--gutter);
+        width: min(40.4cqw, 30.5cqh);
+    }
+
+    .court {
+        --field-top: 3.8cqh;
+        --field-bottom: 7.3cqh;
+        --court-type: min(5.5cqw, 4.2cqh);
+        --court-label-height: calc(var(--court-type) * 1.35);
+        --court-circle: min(24.7cqw, 18.6cqh);
+        --dot-step: min(3.125cqw, 3cqh);
+    }
+
+    .court-quarter {
+        left: calc(-1 * var(--stroke));
+        right: calc(-1 * var(--stroke));
+        width: auto;
+        height: 25%;
+    }
+
+    .court-quarter.left {
+        bottom: auto;
+    }
+
+    .court-quarter.right {
+        top: auto;
+    }
+
     .court-goal {
+        left: 50% !important;
+        right: auto !important;
         width: 55%;
-    height: 20%;
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%);
+        height: 20%;
+        transform: translateX(-50%);
     }
-    .court-goal.left { top: calc(-2.4 * var(--u)); }
-    .court-goal.right { top: auto;
-    bottom: calc(-2.4 * var(--u)); }
-    .court-circle, .court-ball { top: calc(496.5 * var(--u)); }
-    .court-circle { width: calc(190 * var(--u)); }
-    .court-ball { width: calc(32 * var(--u)); }
-    .court .label { font-size: calc(42 * var(--u)); }
-    .court-rainy { left: calc(32 * var(--u));
-    top: calc(39 * var(--u));
-    width: calc(158 * var(--u));
-    height: calc(57 * var(--u));
-    padding-left: calc(8 * var(--u)); }
-    .court-stadium { left: calc(32 * var(--u));
-    top: calc(266 * var(--u));
-    width: calc(280 * var(--u));
-    height: calc(57 * var(--u));
-    padding-left: calc(8 * var(--u)); }
-    .court-try { left: calc(516 * var(--u));
-    top: calc(441 * var(--u));
-    width: calc(218 * var(--u));
-    height: calc(57 * var(--u));
-    padding-left: calc(7 * var(--u)); }
-    .court-water { left: calc(677 * var(--u));
-    top: calc(498 * var(--u));
-    width: calc(57 * var(--u));
-    height: calc(117 * var(--u)); }
-    .court-win { left: calc(32 * var(--u));
-    top: calc(885 * var(--u));
-    width: calc(501 * var(--u));
-    height: calc(69 * var(--u));
-    font-size: calc(52 * var(--u)) !important;
-    padding-left: calc(7 * var(--u)); }
-    .desktop-period { display: none; }
-    .court-info { left: calc(32 * var(--u));
-    width: calc(704 * var(--u));
-    font-size: calc(11 * var(--u)); }
-    .court-info.first { top: calc(970 * var(--u)); }
-    .court-info.second { top: calc(990 * var(--u)); }
+
+    .court-goal.left {
+        top: calc(-1 * var(--stroke));
+    }
+
+    .court-goal.right {
+        top: auto;
+        bottom: calc(-1 * var(--stroke));
+    }
+
+    .court-stadium {
+        top: calc(var(--field-top) + var(--field-height) / 4);
+    }
+
+    .court-try {
+        right: var(--gutter);
+    }
+
+    .court-water {
+        left: auto;
+        right: var(--gutter);
+    }
+
+    .court-win {
+        left: var(--gutter);
+        font-size: min(6.7cqw, 5.15cqh) !important;
+        height: 1.32em !important;
+    }
+
+    .desktop-period {
+        display: none;
+    }
+
+    .court-info {
+        font-size: min(1.43cqw, 1.25cqh);
+    }
+
     .court-info.first .court-item-5, .court-info.first .court-item-7,
-    .court-info.second .court-item-4, .court-info.second .court-item-6 { display: none; }
+    .court-info.second .court-item-4, .court-info.second .court-item-6 {
+        display: none;
+    }
 
-    .rain { inset: 0; }
+    .tennis {
+        --rain-rows: 9;
+        --rain-inset: 0px;
+        --rain-type: min(2.1cqw, 1.6cqh);
+        --rain-stroke: min(0.28cqw, 0.2cqh);
+    }
+
     .tennis-info {
-        --track-width: max-content;
-    --distribution: flex-start;
-    --gap: calc(104 * var(--u));
-    --cycle-gap: calc(104 * var(--u));
+        --ticker-gap: min(13.6cqw, 10.2cqh);
     }
-    .tennis-weather, .tennis-match, .tennis-monitoring { display: flex; }
-    .tennis-session { left: calc(-498 * var(--u));
-    top: calc(93 * var(--u)); }
-    .tennis-codes { left: calc(-362 * var(--u));
-    top: calc(211 * var(--u)); }
-    .tennis-weather { left: calc(-486 * var(--u));
-    top: calc(329 * var(--u)); }
-    .tennis-surface { left: calc(-371 * var(--u));
-    top: calc(447 * var(--u)); }
-    .tennis-traction { left: calc(-555 * var(--u));
-    top: calc(565 * var(--u)); }
-    .tennis-match { left: calc(-503 * var(--u));
-    top: calc(683 * var(--u)); }
-    .tennis-location { left: calc(-533 * var(--u));
-    top: calc(801 * var(--u)); }
-    .tennis-monitoring { left: calc(-430 * var(--u));
-    top: calc(919 * var(--u)); }
-    .racket-left { left: calc(211.5 * var(--u));
-    top: calc(398.9235 * var(--u));
-    width: calc(216.848 * var(--u)); }
-    .racket-right { left: calc(549.5 * var(--u));
-    top: calc(680.9235 * var(--u));
-    width: calc(216.848 * var(--u)); }
-    .tennis-ball { left: calc(409 * var(--u));
-    top: calc(269 * var(--u));
-    width: calc(93 * var(--u)); }
 
-    .ticket { left: calc(32 * var(--u));
-    top: calc(44 * var(--u));
-    width: calc(704 * var(--u));
-    height: calc(530 * var(--u));
-    border-width: calc(4 * var(--u)); }
-    .ticket-lines { display: none; }
-    .ticket-track { display: block !important;
-    left: calc(346.7 * var(--u));
-    top: calc(-36 * var(--u));
-    width: calc(594.37 * var(--u)); }
-    .ticket-title { left: calc(26 * var(--u));
-    top: calc(26 * var(--u));
-    width: calc(214 * var(--u));
-    height: calc(59 * var(--u));
-    font-size: calc(60 * var(--u));
-    padding-left: calc(5 * var(--u)); }
-    .ticket-stamp { left: calc(502 * var(--u));
-    top: calc(34 * var(--u));
-    width: calc(168 * var(--u));
-    height: calc(48 * var(--u));
-    font-size: calc(24 * var(--u));
-    border-width: calc(2.5 * var(--u)); }
-    .ticket-field { font-size: calc(35 * var(--u)); padding-bottom: 0; border-bottom-width: calc(2 * var(--u)); }
-    .ticket-sport { left: calc(26 * var(--u));
-    top: calc(210 * var(--u));
-    width: calc(644 * var(--u));
-    height: calc(51 * var(--u));
-    font-size: calc(36 * var(--u)); }
-    .ticket-class { left: calc(26 * var(--u));
-    top: calc(351 * var(--u));
-    width: calc(337.92 * var(--u));
-    height: calc(57 * var(--u)); }
-    .ticket-date { left: calc(474.72 * var(--u));
-    top: calc(351 * var(--u));
-    width: calc(195.28 * var(--u));
-    height: calc(57 * var(--u)); }
-    .arrows div {
-        width: calc(768 * var(--u));
-    gap: calc(46.8 * var(--u));
+    .tennis-weather, .tennis-match, .tennis-monitoring {
+        display: flex;
     }
+
+    .tennis-session { --row: 0; }
+    .tennis-codes { --row: 1; }
+    .tennis-weather { --row: 2; animation-name: ticker-right; }
+    .tennis-surface { --row: 3; animation-name: ticker-left; }
+    .tennis-traction { --row: 4; animation-name: ticker-right; }
+    .tennis-match { --row: 5; animation-name: ticker-left; }
+    .tennis-location { --row: 6; animation-name: ticker-right; }
+    .tennis-monitoring { --row: 7; animation-name: ticker-left; }
+
+    .racket {
+        width: min(28.2cqw, 21cqh);
+    }
+
+    .racket-left {
+        left: 27.5%;
+        top: 39%;
+    }
+
+    .racket-right {
+        left: 71.5%;
+        top: 66.5%;
+    }
+
+    .tennis-ball {
+        left: 53.2%;
+        top: 26.3%;
+        width: min(12.1cqw, 9.1cqh);
+    }
+
+    .admission {
+        --ticket-type: min(4.6cqw, 3.5cqh);
+        --ticket-title-size: min(7.8cqw, 6cqh);
+        --ticket-stamp-size: min(3.12cqw, 2.4cqh);
+        --ticket-padding: min(4cqw, 3.5cqh);
+        --arrow-size: min(3.9cqw, 3.4cqh);
+        --arrow-gap: min(4.8cqw, 4.6cqh);
+        padding-top: 4.2cqh;
+        padding-bottom: 4cqh;
+    }
+
+    .ticket {
+        flex-basis: 57%;
+        column-gap: min(12cqw, 10cqh);
+        border-width: min(0.52cqw, 0.4cqh);
+    }
+
+    .ticket-lines {
+        display: none;
+    }
+
+    .ticket-track {
+        display: block;
+        left: 50%;
+        top: -7%;
+        width: min(85%, 60cqh);
+    }
+
+    .ticket-stamp {
+        border-width: min(0.33cqw, 0.25cqh);
+    }
+
+    .ticket-field {
+        padding-bottom: min(1.8cqw, 1.5cqh);
+        border-bottom-width: min(0.26cqw, 0.2cqh);
+    }
+
+    .ticket-sport {
+        width: 100%;
+    }
+
+    .arrows {
+        padding-top: 2cqh;
+    }
+
     .arrows span {
         background-image: url("../assets/arrow-tablet.svg");
     }
-    .arrows span:nth-child(n+11) { display: none; }
-    .arrows div:nth-child(odd) { left: calc(4 * var(--u)); }
-    .arrows div:nth-child(even) { left: calc(42.4 * var(--u));
-    gap: calc(46.8 * var(--u)); }
-    .arrows div:nth-child(1) { top: calc(604 * var(--u)); }
-    .arrows div:nth-child(2) { top: calc(669.67 * var(--u)); }
-    .arrows div:nth-child(3) { top: calc(735.33 * var(--u)); }
-    .arrows div:nth-child(4) { top: calc(801 * var(--u)); }
-    .arrows div:nth-child(5) { top: calc(866.67 * var(--u)); }
-    .arrows div:nth-child(6) { top: calc(932.33 * var(--u)); }
 
-    .energy-title, .energy-end { font-size: calc(43 * var(--u)); }
-    .energy-title { left: calc(32 * var(--u));
-    top: calc(86 * var(--u));
-    width: calc(482 * var(--u));
-    height: calc(62 * var(--u)); }
-    .energy-end { left: calc(368 * var(--u));
-    top: calc(765 * var(--u));
-    width: calc(368 * var(--u));
-    height: calc(67 * var(--u)); }
-    .rain-symbol { left: calc(531.28 * var(--u));
-    top: calc(91.306 * var(--u));
-    width: calc(47.1623 * var(--u)); }
-    .energy-symbol { left: calc(324.49 * var(--u));
-    top: calc(764.06 * var(--u));
-    width: calc(30.2713 * var(--u)); }
-    .shoe-pattern, .shoe-outline { display: none !important; }
-    .shoe-mobile { display: block !important;
-    left: calc(445 * var(--u));
-    top: calc(470 * var(--u));
-    width: calc(748.403 * var(--u));
-    transform: translate(-50%, -50%) rotate(-24deg); }
-    .contact .site { left: calc(32 * var(--u));
-    top: calc(148 * var(--u));
-    font-size: calc(17 * var(--u));
-    line-height: calc(21 * var(--u)); }
-    .contact .address { left: calc(368 * var(--u));
-    top: calc(832 * var(--u));
-    font-size: calc(16 * var(--u));
-    line-height: calc(19 * var(--u)); }
-    .caution { top: calc(979 * var(--u)); }
+    .arrows span:nth-child(n+11) {
+        display: none;
+    }
+
+    .energy {
+        --energy-type: min(5.6cqw, 4.2cqh);
+        --energy-top: 8.4cqh;
+        --energy-bottom: 18.7cqh;
+        --contact-type: min(2.1cqw, 1.6cqh);
+    }
+
+    .energy-heading, .energy-ending {
+        gap: 0.4em;
+    }
+
+    .shoe-desktop {
+        display: none;
+    }
+
+    .shoe-mobile {
+        display: block;
+        left: 58%;
+        top: 45.9%;
+        width: min(97.5cqw, 73.1cqh);
+        transform: translate(-50%, -50%) rotate(-24deg);
+    }
+
+    .contact {
+        display: contents;
+    }
+
+    .contact span {
+        position: absolute;
+        font-size: var(--contact-type);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .contact .site {
+        top: calc(var(--energy-top) + var(--energy-label-height) + 0.3cqh);
+        left: var(--gutter);
+    }
+
+    .contact .address {
+        right: var(--gutter);
+        top: calc(100cqh - var(--energy-bottom) + 0.3cqh);
+        max-width: 85%;
+    }
+
+    .caution {
+        bottom: 1.4cqh;
+        height: min(4.1cqw, 3.1cqh);
+    }
+
+    .caution-track {
+        font-size: min(2.08cqw, 1.57cqh);
+    }
 }
 
-/* Phone */
-@media (max-width: 599px) {
-    .panel, .hero {
-        --canvas-width: 390;
-        --canvas-height: 844;
+/* On narrow portrait screens the ticket fields stack and the illustration
+   follows a steeper diagonal, while all dimensions remain fluid. */
+@media (max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1) {
+    .panel {
+        --gutter: min(4.6cqw, 3.2cqh);
+        --small-type: min(2.56cqw, 1.45cqh);
+        --stroke: min(0.42cqw, 0.23cqh);
     }
+
     .hero-top, .hero-bottom {
-        --gap: calc(58 * var(--u));
-    --cycle-gap: calc(58 * var(--u));
-    font-size: calc(10 * var(--u));
+        --ticker-gap: min(14.8cqw, 8.5cqh);
+        left: -45cqw;
     }
-    .hero-top { left: calc(-176.69 * var(--u));
-    top: calc(4 * var(--u)); }
-    .hero-bottom { left: calc(-189.65 * var(--u));
-    bottom: calc(16 * var(--u)); }
-    .basketball { left: calc(13 * var(--u));
-    top: calc(268 * var(--u));
-    width: calc(365 * var(--u));
-    height: calc(370.913 * var(--u)); }
-    .basketball .basketball-art { left: calc(-14.39 * var(--u));
-    top: calc(2.502 * var(--u));
-    width: calc(394.844 * var(--u)); }
-    .hero-title span {
-        font-size: calc(78 * var(--u));
-    border-width: calc(2 * var(--u));
-    padding-left: calc(6 * var(--u));
+
+    .hero-top { top: 0.45cqh; }
+    .hero-bottom { bottom: 1.9cqh; }
+
+    .hero-title {
+        --title-size: min(20cqw, 9.3cqh);
+        top: 5.7cqh;
     }
-    .hero-title span:first-child { left: calc(18 * var(--u));
-    top: calc(48 * var(--u));
-    width: calc(219 * var(--u));
-    height: calc(94 * var(--u)); }
-    .hero-title span:last-child { left: calc(27 * var(--u));
-    top: calc(150 * var(--u));
-    width: calc(319 * var(--u));
-    height: calc(94 * var(--u)); }
-    .stadium { left: calc(18 * var(--u));
-    top: calc(690 * var(--u));
-    width: calc(225.001 * var(--u)); }
 
-    .court-grid { left: calc(18 * var(--u));
-    top: calc(36 * var(--u));
-    width: calc(354 * var(--u));
-    height: calc(741 * var(--u));
-    border-width: calc(1.6 * var(--u)); }
-    .court-grid::before {
-        background-position: calc(-6 * var(--u)) 0;
-        mask-position: 0 calc(-8 * var(--u));
+    .basketball {
+        left: 50%;
+        top: 53.7%;
+        width: min(94cqw, 44cqh);
     }
-    .court-quarter, .court-half, .court-goal { border-width: calc(1.6 * var(--u)); }
-    .court-quarter, .court-half { left: calc(-1.6 * var(--u));
-    right: calc(-1.6 * var(--u)); }
-    .court-quarter.left, .court-goal.left { top: calc(-1.6 * var(--u)); }
-    .court-quarter.right, .court-goal.right, .court-half { bottom: calc(-1.6 * var(--u)); }
-    .court-circle, .court-ball { top: calc(406.5 * var(--u)); }
-    .court-circle { width: calc(120 * var(--u)); }
-    .court-ball { width: calc(22 * var(--u)); }
-    .court .label { font-size: calc(25 * var(--u)); }
-    .court-rainy { left: calc(18 * var(--u));
-    top: calc(36 * var(--u));
-    width: calc(114 * var(--u));
-    height: calc(30 * var(--u));
-    padding-left: calc(19 * var(--u)); }
-    .court-stadium { left: calc(18 * var(--u));
-    top: calc(221 * var(--u));
-    width: calc(175 * var(--u));
-    height: calc(30 * var(--u));
-    padding-left: calc(5 * var(--u)); }
-    .court-try { left: calc(235 * var(--u));
-    top: calc(377 * var(--u));
-    width: calc(136 * var(--u));
-    height: calc(30 * var(--u));
-    padding-left: calc(7 * var(--u)); }
-    .court-water { left: calc(342 * var(--u));
-    top: calc(407 * var(--u));
-    width: calc(30 * var(--u));
-    height: calc(76 * var(--u)); }
-    .court-win { left: calc(18 * var(--u));
-    top: calc(747 * var(--u));
-    width: calc(244 * var(--u));
-    height: calc(30 * var(--u));
-    font-size: calc(25 * var(--u)) !important;
-    padding-left: calc(5 * var(--u)); }
-    .court-info { left: calc(18 * var(--u));
-    width: calc(354 * var(--u));
-    font-size: calc(8.5 * var(--u)); }
-    .court-info.first { top: calc(790 * var(--u)); }
-    .court-info.second { top: calc(810 * var(--u)); }
-    .court-info.first .court-item-3, .court-info.first .court-item-6, .court-info.first .court-item-8,
-    .court-info.second .court-item-2, .court-info.second .court-item-3, .court-info.second .court-item-7 { display: none; }
 
-    .tennis-info { font-size: calc(12 * var(--u));
-    --gap: calc(64 * var(--u));
-    --cycle-gap: calc(64 * var(--u)); }
-    .tennis-session { left: calc(-508 * var(--u));
-    top: calc(95 * var(--u)); }
-    .tennis-codes { left: calc(-380 * var(--u));
-    top: calc(213 * var(--u)); }
-    .tennis-weather { left: calc(-512 * var(--u));
-    top: calc(331 * var(--u)); }
-    .tennis-surface { left: calc(-418 * var(--u));
-    top: calc(449 * var(--u)); }
-    .tennis-traction { left: calc(-605 * var(--u));
-    top: calc(567 * var(--u)); }
-    .tennis-match { left: calc(-470 * var(--u));
-    top: calc(685 * var(--u)); }
-    .tennis-location { left: calc(-526 * var(--u));
-    top: calc(803 * var(--u)); }
-    .tennis-monitoring { display: none; }
-    .racket-left { left: calc(132.5 * var(--u));
-    top: calc(258.763 * var(--u));
-    width: calc(147.084 * var(--u)); }
-    .racket-right { left: calc(261 * var(--u));
-    top: calc(558.0365 * var(--u));
-    width: calc(146.503 * var(--u)); }
-    .tennis-ball { left: calc(283 * var(--u));
-    top: calc(258 * var(--u));
-    width: calc(58 * var(--u)); }
+    .stadium {
+        bottom: 9.8cqh;
+        width: min(57.7cqw, 26.7cqh);
+    }
 
-    .ticket { left: calc(18 * var(--u));
-    top: calc(34 * var(--u));
-    width: calc(354 * var(--u));
-    height: calc(440 * var(--u));
-    border-width: calc(3 * var(--u)); }
-    .ticket-track { left: calc(179.5 * var(--u));
-    top: calc(-3 * var(--u));
-    width: calc(401.2 * var(--u)); }
-    .ticket-title { left: calc(14 * var(--u));
-    top: calc(14 * var(--u));
-    width: calc(153 * var(--u));
-    height: calc(59 * var(--u));
-    font-size: calc(42 * var(--u));
-    padding-left: calc(5 * var(--u)); }
-    .ticket-stamp { left: calc(226 * var(--u));
-    top: calc(22 * var(--u));
-    width: calc(108 * var(--u));
-    height: calc(34 * var(--u));
-    font-size: calc(17 * var(--u));
-    border-width: calc(1.8 * var(--u)); }
-    .ticket-field { font-size: calc(24 * var(--u)); border-bottom-width: calc(1.5 * var(--u)); }
-    .ticket-sport { left: calc(14 * var(--u));
-    top: calc(164 * var(--u));
-    width: calc(320 * var(--u));
-    height: calc(46 * var(--u));
-    font-size: calc(25 * var(--u)); }
-    .ticket-class { left: calc(14 * var(--u));
-    top: calc(251 * var(--u));
-    width: calc(320 * var(--u));
-    height: calc(42 * var(--u)); }
-    .ticket-date { left: calc(14 * var(--u));
-    top: calc(338 * var(--u));
-    width: calc(320 * var(--u));
-    height: calc(42 * var(--u)); }
-    .arrows div { width: calc(390 * var(--u));
-    gap: calc(34.5 * var(--u)); }
-    .arrows span { width: calc(21.2143 * var(--u));
-    height: calc(24.548 * var(--u)); background-image: url("../assets/arrow-phone.svg"); }
-    .arrows span:nth-child(n+8) { display: none; }
-    .arrows div:nth-child(odd) { left: calc(4 * var(--u)); }
-    .arrows div:nth-child(even) { left: calc(31.86 * var(--u));
-    gap: calc(34.5 * var(--u)); }
-    .arrows div:nth-child(1) { top: calc(499 * var(--u)); }
-    .arrows div:nth-child(2) { top: calc(552.5 * var(--u)); }
-    .arrows div:nth-child(3) { top: calc(606 * var(--u)); }
-    .arrows div:nth-child(4) { top: calc(659.5 * var(--u)); }
-    .arrows div:nth-child(5) { top: calc(713 * var(--u)); }
-    .arrows div:nth-child(6) { top: calc(766.5 * var(--u)); }
+    .court {
+        --field-top: 4.25cqh;
+        --field-bottom: 7.95cqh;
+        --court-type: min(6.41cqw, 3.05cqh);
+        --court-label-height: calc(var(--court-type) * 1.2);
+        --court-circle: min(30.8cqw, 14.3cqh);
+        --dot-step: min(6.15cqw, 3.2cqh);
+    }
 
-    .energy-title, .energy-end { font-size: calc(28 * var(--u)); }
-    .energy-title { left: calc(15.762 * var(--u));
-    top: calc(89 * var(--u));
-    width: calc(320 * var(--u));
-    height: calc(44 * var(--u)); }
-    .energy-end { left: calc(80.26 * var(--u));
-    top: calc(631 * var(--u));
-    width: calc(256 * var(--u));
-    height: calc(44 * var(--u)); }
-    .rain-symbol { left: calc(343.28 * var(--u));
-    top: calc(93.87 * var(--u));
-    width: calc(31.4415 * var(--u)); }
-    .energy-symbol { left: calc(52.59 * var(--u));
-    top: calc(632.42 * var(--u));
-    width: calc(19.814 * var(--u)); }
-    .shoe-mobile { left: calc(280.499 * var(--u));
-    top: calc(364 * var(--u));
-    width: calc(502.054 * var(--u));
-    transform: translate(-50%, -50%) rotate(-53deg); }
-    .contact .address { left: calc(20 * var(--u));
-    top: calc(133 * var(--u));
-    font-size: calc(12 * var(--u));
-    line-height: calc(15 * var(--u)); }
-    .contact .site { left: calc(84 * var(--u));
-    top: calc(675 * var(--u));
-    font-size: calc(13 * var(--u));
-    line-height: calc(16 * var(--u)); }
-    .caution { top: calc(807 * var(--u));
-    height: calc(23 * var(--u)); }
-    .caution-track { left: calc(-719 * var(--u));
-    --track-width: calc(1458 * var(--u));
-    font-size: calc(13 * var(--u));
-    margin-top: calc(-8 * var(--u)); }
+    .court-win {
+        font-size: var(--court-type) !important;
+        height: var(--court-label-height) !important;
+    }
+
+    .court-info {
+        font-size: min(2.2cqw, 1.1cqh);
+    }
+
+    .court-info.first .court-item-3, .court-info.first .court-item-6,
+    .court-info.first .court-item-8, .court-info.second .court-item-2,
+    .court-info.second .court-item-3, .court-info.second .court-item-7 {
+        display: none;
+    }
+
+    .tennis {
+        --rain-rows: 8;
+        --rain-type: min(3.08cqw, 1.65cqh);
+        --rain-stroke: min(0.52cqw, 0.25cqh);
+    }
+
+    .tennis-info {
+        --ticker-gap: min(16.4cqw, 8cqh);
+        left: -40cqw;
+    }
+
+    .tennis-monitoring {
+        display: none;
+    }
+
+    .racket {
+        width: min(37.7cqw, 17.4cqh);
+    }
+
+    .racket-left {
+        left: 34%;
+        top: 30.7%;
+    }
+
+    .racket-right {
+        left: 67%;
+        top: 66.2%;
+    }
+
+    .tennis-ball {
+        left: 72.5%;
+        top: 30.5%;
+        width: min(14.9cqw, 6.9cqh);
+    }
+
+    .admission {
+        --ticket-type: min(6.15cqw, 3cqh);
+        --ticket-title-size: min(10.8cqw, 5.1cqh);
+        --ticket-stamp-size: min(4.36cqw, 2.1cqh);
+        --ticket-padding: min(4.35cqw, 3cqh);
+        --arrow-size: min(5.44cqw, 2.91cqh);
+        --arrow-gap: min(6cqw, 3cqh);
+        padding-top: 4cqh;
+        padding-bottom: 5cqh;
+    }
+
+    .ticket {
+        flex-basis: 57%;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: 1.55fr 1fr 1fr 1fr;
+        column-gap: min(4cqw, 2cqh);
+        border-width: min(0.77cqw, 0.36cqh);
+    }
+
+    .ticket-title {
+        padding-inline: 0.10em;
+    }
+
+    .ticket-stamp {
+        padding-inline: 0.75em;
+    }
+
+    .ticket-track {
+        top: -1%;
+        left: 52%;
+        width: min(115%, 49cqh);
+    }
+
+    .ticket-field {
+        width: 100%;
+        padding-bottom: 1.6cqh;
+        border-bottom-width: min(0.38cqw, 0.18cqh);
+    }
+
+    .ticket-class { grid-area: 3 / 1 / 4 / -1; }
+    .ticket-date { grid-area: 4 / 1 / 5 / -1; }
+
+    .arrows span {
+        background-image: url("../assets/arrow-phone.svg");
+    }
+
+    .arrows span:nth-child(n+8) {
+        display: none;
+    }
+
+    .energy {
+        --energy-type: min(7.18cqw, 3.35cqh);
+        --energy-top: 10.55cqh;
+        --energy-bottom: 20cqh;
+        --contact-type: min(3.08cqw, 1.55cqh);
+    }
+
+    .energy-heading, .energy-ending {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        gap: 0.28em;
+    }
+
+    .shoe-mobile {
+        left: 72%;
+        top: 43.1%;
+        width: min(128.7cqw, 59.5cqh);
+        transform: translate(-50%, -50%) rotate(-53deg);
+    }
+
+    .contact .address {
+        top: calc(var(--energy-top) + var(--energy-label-height) + 0.3cqh);
+        left: var(--gutter);
+        right: auto;
+        max-width: calc(100% - 2 * var(--gutter));
+    }
+
+    .contact .site {
+        top: calc(100cqh - var(--energy-bottom) + 0.3cqh);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .caution {
+        bottom: 1.65cqh;
+        height: min(5.9cqw, 2.75cqh);
+    }
+
+    .caution-track {
+        left: -110cqw;
+        font-size: min(3.33cqw, 1.55cqh);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker { animation: none; }
+    .ticker {
+        animation: none;
+    }
 }

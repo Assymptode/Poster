@@ -33,15 +33,15 @@
             </div>
             <div class="basketball">
             <picture class="basketball-art">
-                <source media="(max-width: 599px)" srcset="assets/basketball-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/basketball-tablet.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/basketball-phone.svg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="assets/basketball-tablet.svg">
                 <img src="assets/basketball.svg" alt="">
             </picture>
             </div>
             <h1 class="hero-title"><span>RAINY</span><span>STADIUM</span></h1>
             <picture class="stadium">
-                <source media="(max-width: 599px)" srcset="assets/stadium-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/stadium-tablet.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/stadium-phone.svg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="assets/stadium-tablet.svg">
                 <img src="assets/stadium-pc.svg" alt="">
             </picture>
             <div class="ticker hero-bottom" aria-hidden="true">
@@ -77,13 +77,13 @@
                 <div class="court-goal right"></div>
             </div>
             <picture class="court-circle">
-                <source media="(max-width: 599px)" srcset="assets/court-circle-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/court-circle-tablet.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/court-circle-phone.svg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="assets/court-circle-tablet.svg">
                 <img src="assets/court-circle.svg" alt="">
             </picture>
             <picture class="court-ball">
-                <source media="(max-width: 599px)" srcset="assets/court-ball-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/court-ball-tablet.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/court-ball-phone.svg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="assets/court-ball-tablet.svg">
                 <img src="assets/court-ball.svg" alt="">
             </picture>
             <p class="label court-rainy">спорт</p>
@@ -296,18 +296,18 @@
                 </div>
             </div>
             <picture class="racket racket-left">
-                <source media="(max-width: 599px)" srcset="assets/racket-left-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/racket-left-tablet.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/racket-left-phone.svg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="assets/racket-left-tablet.svg">
                 <img src="assets/racket-left.svg" alt="">
             </picture>
             <picture class="tennis-ball">
-                <source media="(max-width: 599px)" srcset="assets/tennis-ball-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/tennis-ball-tablet.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/tennis-ball-phone.svg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="assets/tennis-ball-tablet.svg">
                 <img src="assets/tennis-ball.svg" alt="">
             </picture>
             <picture class="racket racket-right">
-                <source media="(max-width: 599px)" srcset="assets/racket-right-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/racket-right-tablet.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/racket-right-phone.svg">
+                <source media="(max-aspect-ratio: 1/1)" srcset="assets/racket-right-tablet.svg">
                 <img src="assets/racket-right.svg" alt="">
             </picture>
         </section>
@@ -321,7 +321,7 @@
                     <img src="assets/ticket-line-4.svg" alt="">
                 </div>
                 <picture class="ticket-track" aria-hidden="true">
-                    <source media="(max-width: 599px)" srcset="assets/ticket-track-phone.svg">
+                    <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/ticket-track-phone.svg">
                     <img src="assets/ticket-track-tablet.svg" alt="">
                 </picture>
                 <h2 class="label ticket-title">БИЛЕТ</h2>
@@ -341,24 +341,30 @@
         </section>
 
         <section class="panel energy" aria-label="Используй дождь как энергию">
-            <h2 class="label energy-title">ИСПОЛЬЗУЙ ДОЖДЬ</h2>
-            <picture class="rain-symbol">
-                <source media="(max-width: 599px)" srcset="assets/rain-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/rain-tablet.svg">
-                <img src="assets/rain-desktop.svg" alt="">
-            </picture>
-            <img class="shoe-pattern" src="assets/shoe-pattern.svg" alt="">
-            <img class="shoe-outline" src="assets/shoe-outline.svg" alt="">
+            <div class="energy-heading">
+                <h2 class="label energy-title">ИСПОЛЬЗУЙ ДОЖДЬ</h2>
+                <picture class="rain-symbol">
+                    <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/rain-phone.svg">
+                    <source media="(max-aspect-ratio: 1/1)" srcset="assets/rain-tablet.svg">
+                    <img src="assets/rain-desktop.svg" alt="">
+                </picture>
+            </div>
+            <div class="shoe-desktop">
+                <img class="shoe-pattern" src="assets/shoe-pattern.svg" alt="">
+                <img class="shoe-outline" src="assets/shoe-outline.svg" alt="">
+            </div>
             <picture class="shoe-mobile">
-                <source media="(max-width: 599px)" srcset="assets/shoe-phone.svg">
+                <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/shoe-phone.svg">
                 <img src="assets/shoe-tablet.svg" alt="">
             </picture>
-            <p class="label energy-end">КАК ЭНЕРГИЮ</p>
-            <picture class="energy-symbol">
-                <source media="(max-width: 599px)" srcset="assets/energy-phone.svg">
-                <source media="(max-width: 1023px)" srcset="assets/energy-tablet.svg">
-                <img src="assets/energy-desktop.svg" alt="">
-            </picture>
+            <div class="energy-ending">
+                <p class="label energy-end">КАК ЭНЕРГИЮ</p>
+                <picture class="energy-symbol">
+                    <source media="(max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1)" srcset="assets/energy-phone.svg">
+                    <source media="(max-aspect-ratio: 1/1)" srcset="assets/energy-tablet.svg">
+                    <img src="assets/energy-desktop.svg" alt="">
+                </picture>
+            </div>
             <address class="contact">
                 <span class="site">rainystadium.com</span>
                 <span class="address">г. Тапиокия, проспект Олимпийский, д. 18</span>
@@ -367,8 +373,10 @@
             <div class="ticker caution-track" aria-hidden="true">
                 <div class="ticker-cycle">
                     <span>БУДЬТЕ ОСТОРОЖНЫ, НАДВИГАЕТСЯ ОБЛАСТЬ НИЗКОГО ДАВЛЕНИЯ, ВОЗМОЖНЫ НЕБОЛЬШИЕ ОСАДКИ. НАСТОЯТЕЛЬНО РЕКОМЕНДУЕТСЯ НАСЛАЖДАТЬСЯ СПОРТОМ В РЕЙНИ СТАДИУМ</span>
+                    <span>БУДЬТЕ ОСТОРОЖНЫ, НАДВИГАЕТСЯ ОБЛАСТЬ НИЗКОГО ДАВЛЕНИЯ, ВОЗМОЖНЫ НЕБОЛЬШИЕ ОСАДКИ. НАСТОЯТЕЛЬНО РЕКОМЕНДУЕТСЯ НАСЛАЖДАТЬСЯ СПОРТОМ В РЕЙНИ СТАДИУМ</span>
                 </div>
                 <div class="ticker-cycle">
+                    <span>БУДЬТЕ ОСТОРОЖНЫ, НАДВИГАЕТСЯ ОБЛАСТЬ НИЗКОГО ДАВЛЕНИЯ, ВОЗМОЖНЫ НЕБОЛЬШИЕ ОСАДКИ. НАСТОЯТЕЛЬНО РЕКОМЕНДУЕТСЯ НАСЛАЖДАТЬСЯ СПОРТОМ В РЕЙНИ СТАДИУМ</span>
                     <span>БУДЬТЕ ОСТОРОЖНЫ, НАДВИГАЕТСЯ ОБЛАСТЬ НИЗКОГО ДАВЛЕНИЯ, ВОЗМОЖНЫ НЕБОЛЬШИЕ ОСАДКИ. НАСТОЯТЕЛЬНО РЕКОМЕНДУЕТСЯ НАСЛАЖДАТЬСЯ СПОРТОМ В РЕЙНИ СТАДИУМ</span>
                 </div>
             </div>
