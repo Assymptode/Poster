@@ -309,6 +309,60 @@ body {
     padding-block: 0.06em;
 }
 
+
+
+/* The labels keep their layout while their text is typed and corrected. */
+.court-typing {
+    display: inline-block;
+    position: relative;
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: middle;
+    animation:
+        court-type-in var(--type-in, 1.5s) steps(var(--letters, 5), end) both,
+        court-correct var(--type-cycle, 8s) steps(3, end) var(--type-in, 1.5s) infinite;
+}
+
+.court-typing::after {
+    content: "";
+    position: absolute;
+    inset-block: 0.1em;
+    inset-inline-end: 0;
+    width: 0.06em;
+    background: var(--blue);
+    animation:
+        court-cursor-in var(--type-in, 1.5s) steps(1, end) both,
+        court-cursor-cycle var(--type-cycle, 8s) steps(1, end) var(--type-in, 1.5s) infinite;
+}
+
+.court-rainy .court-typing { --letters: 5; --type-in: 1.2s; --type-cycle: 7.3s; --erase: 58%; }
+.court-stadium .court-typing { --letters: 10; --type-in: 2s; --type-cycle: 8.7s; --erase: 78%; }
+.court-try .court-typing { --letters: 8; --type-in: 1.7s; --type-cycle: 9.4s; --erase: 70%; }
+.court-water .court-typing { --letters: 4; --type-in: 1.1s; --type-cycle: 6.8s; --erase: 72%; }
+.court-win .court-typing { --letters: 17; --type-in: 2.8s; --type-cycle: 10.1s; --erase: 85%; }
+
+@keyframes court-type-in {
+    from { inline-size: 0; }
+    to { inline-size: 100%; }
+}
+
+@keyframes court-correct {
+    0%, 45% { inline-size: 100%; }
+    55%, 62% { inline-size: var(--erase); }
+    72%, 100% { inline-size: 100%; }
+}
+
+@keyframes court-cursor-in {
+    0%, 40%, 80% { opacity: 1; }
+    20%, 60%, 100% { opacity: 0; }
+}
+
+@keyframes court-cursor-cycle {
+    0%, 41%, 49%, 57%, 65%, 73% { opacity: 0; }
+    45%, 53%, 61%, 69% { opacity: 1; }
+}
+
 .court-info {
     position: absolute;
     left: var(--gutter);
@@ -914,7 +968,11 @@ body {
         font-size: min(6.7cqw, 5.15cqh);
     }
 
-    .court-info {
+
+
+
+
+.court-info {
         font-size: min(1.43cqw, 1.25cqh);
     }
 
@@ -1112,7 +1170,11 @@ body {
         font-size: var(--court-type);
     }
 
-    .court-info {
+
+
+
+
+.court-info {
         font-size: min(2.2cqw, 1.1cqh);
     }
 
@@ -1245,7 +1307,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball {
+    .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball, .court-typing, .court-typing::after {
         animation: none;
     }
+    .court-typing::after { opacity: 0; }
 }
