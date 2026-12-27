@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="89.7119" height="79" viewBox="0 0 89.7119 79" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#208;&#156;&#209;&#143;&#209;&#135;&#208;&#184;&#208;&#186;" clip-path="url(#clip0_0_37)">
+<circle id="Ellipse 96" cx="45.6444" cy="38.6222" r="39.5" fill="#0000A8"/>
+<circle id="Ellipse 81" cx="45.6178" cy="38.8853" r="32.7975" fill="white"/>
+<g id="Mask group">
+<mask id="mask0_0_37" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="12" y="6" width="67" height="66">
+<circle id="Ellipse 82" cx="45.6179" cy="38.8853" r="32.7975" fill="#6D9331"/>
+</mask>
+<g mask="url(#mask0_0_37)">
+<path id="Vector 288" d="M73.8715 60.5059C74.2728 57.7974 73.8715 58.8981 73.8715 45.2448C73.8715 29.2491 54.4376 13.0514 35.0697 23.0459C15.7017 33.0403 26.9953 53.4167 25.8913 66.9595C25.7648 68.511 23.125 70.4938 23.125 68.8291" stroke-width="4.20406" stroke="#0000A8"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_37">
+<rect width="89.7119" height="79" fill="white"/>
+</clipPath>
+</defs>
+</svg>

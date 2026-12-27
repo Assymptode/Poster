@@ -1,15 +1,379 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet", href="styles/style.css" />
+    <link rel="stylesheet" href="styles/style.css">
     <title>Rainy Stadium</title>
 </head>
 <body>
-    <main>
-        <h1>Шрифт Работает</h1>
-        <p>Fira sans</p>
+    <main class="poster">
+        <section class="panel hero" aria-label="Rainy Stadium">
+            <div class="ticker hero-top" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>FIELD RECORD 026</span>
+                    <span>OUTDOOR SYSTEMS</span>
+                    <span>HUMIDITY 86%</span>
+                    <span>PRESSURE 1013 HPA</span>
+                    <span>WIND VECTOR 08</span>
+                    <span>RAIN INTENSITY 04</span>
+                    <span>CLOUD DENSITY 92%</span>
+                    <span>WEATHER STATION 09</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>FIELD RECORD 026</span>
+                    <span>OUTDOOR SYSTEMS</span>
+                    <span>HUMIDITY 86%</span>
+                    <span>PRESSURE 1013 HPA</span>
+                    <span>WIND VECTOR 08</span>
+                    <span>RAIN INTENSITY 04</span>
+                    <span>CLOUD DENSITY 92%</span>
+                    <span>WEATHER STATION 09</span>
+                </div>
+            </div>
+            <div class="basketball">
+            <picture class="basketball-art">
+                <source media="(max-width: 599px)" srcset="assets/basketball-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/basketball-tablet.svg">
+                <img src="assets/basketball.svg" alt="">
+            </picture>
+            </div>
+            <h1 class="hero-title"><span>RAINY</span><span>STADIUM</span></h1>
+            <picture class="stadium">
+                <source media="(max-width: 599px)" srcset="assets/stadium-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/stadium-tablet.svg">
+                <img src="assets/stadium-pc.svg" alt="">
+            </picture>
+            <div class="ticker hero-bottom" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>RS–2026 SECTOR 04</span>
+                    <span>COURT NO. 009</span>
+                    <span>PRECIPITATION 78%</span>
+                    <span>ATMOSPHERIC UNIT 06</span>
+                    <span>RAIN INDEX 084</span>
+                    <span>SURFACE TYPE B02</span>
+                    <span>STADIUM PROTOCOL 07</span>
+                    <span>WET CONDITIONS</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>RS–2026 SECTOR 04</span>
+                    <span>COURT NO. 009</span>
+                    <span>PRECIPITATION 78%</span>
+                    <span>ATMOSPHERIC UNIT 06</span>
+                    <span>RAIN INDEX 084</span>
+                    <span>SURFACE TYPE B02</span>
+                    <span>STADIUM PROTOCOL 07</span>
+                    <span>WET CONDITIONS</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel court" aria-label="Спорт под дождём. Испробуй воду, выиграй эту битву">
+            <div class="court-grid" aria-hidden="true">
+                <div class="court-quarter left"></div>
+                <div class="court-quarter right"></div>
+                <div class="court-half"></div>
+                <div class="court-goal left"></div>
+                <div class="court-goal right"></div>
+            </div>
+            <picture class="court-circle">
+                <source media="(max-width: 599px)" srcset="assets/court-circle-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/court-circle-tablet.svg">
+                <img src="assets/court-circle.svg" alt="">
+            </picture>
+            <picture class="court-ball">
+                <source media="(max-width: 599px)" srcset="assets/court-ball-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/court-ball-tablet.svg">
+                <img src="assets/court-ball.svg" alt="">
+            </picture>
+            <p class="label court-rainy">спорт</p>
+            <p class="label court-stadium">под дождём<span class="desktop-period">.</span></p>
+            <p class="label court-try">испробуй</p>
+            <p class="label court-water">воду</p>
+            <h2 class="label court-win">выиграй эту битву</h2>
+            <div class="technical court-info first" aria-hidden="true">
+                <span class="court-item-1">STORM SIGNAL 021</span>
+                <span class="court-item-2">VISIBILITY 400M</span>
+                <span class="court-item-3">WATER LEVEL 003</span>
+                <span class="court-item-4">OVERCAST CONDITIONS</span>
+                <span class="court-item-5">STRUCTURAL UNIT 08</span>
+                <span class="court-item-6">SECTOR B–014</span>
+                <span class="court-item-7">BLOCK NO. 078</span>
+                <span class="court-item-8">MODULE ST–009</span>
+            </div>
+            <div class="technical court-info second" aria-hidden="true">
+                <span class="court-item-1">GRID POSITION 04</span>
+                <span class="court-item-2">AXIS 07–09</span>
+                <span class="court-item-3">ELEVATION 024</span>
+                <span class="court-item-4">CONCRETE TYPE C04</span>
+                <span class="court-item-5">STRUCTURE 0081</span>
+                <span class="court-item-6">PERIMETER 360</span>
+                <span class="court-item-7">COURT DIMENSION 28M</span>
+                <span class="court-item-8">BALL PRESSURE 8 PSI</span>
+            </div>
+        </section>
+
+        <section class="panel tennis" aria-label="Вихревой теннис">
+            <div class="rain" aria-hidden="true"></div>
+            <div class="ticker tennis-info tennis-session" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>GAME SESSION 024</span>
+                    <span>MATCH POINT 009</span>
+                    <span>PLAYER UNIT 06</span>
+                    <span>ATHLETIC DIVISION</span>
+                    <span>SPORTS SYSTEM 078</span>
+                    <span>ACTIVE COURT 03</span>
+                    <span>TRAINING SECTOR 09</span>
+                    <span>GAME CLOCK 00:48</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>GAME SESSION 024</span>
+                    <span>MATCH POINT 009</span>
+                    <span>PLAYER UNIT 06</span>
+                    <span>ATHLETIC DIVISION</span>
+                    <span>SPORTS SYSTEM 078</span>
+                    <span>ACTIVE COURT 03</span>
+                    <span>TRAINING SECTOR 09</span>
+                    <span>GAME CLOCK 00:48</span>
+                </div>
+            </div>
+            <div class="ticker tennis-info tennis-codes" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>RS.078–GU.009</span>
+                    <span>ST–0084–N</span>
+                    <span>WX.094.007</span>
+                    <span>GU–0098</span>
+                    <span>ATM–026–B</span>
+                    <span>SRGB–1230</span>
+                    <span>RNS–0048</span>
+                    <span>STDM.078</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>RS.078–GU.009</span>
+                    <span>ST–0084–N</span>
+                    <span>WX.094.007</span>
+                    <span>GU–0098</span>
+                    <span>ATM–026–B</span>
+                    <span>SRGB–1230</span>
+                    <span>RNS–0048</span>
+                    <span>STDM.078</span>
+                </div>
+            </div>
+            <div class="ticker tennis-info tennis-weather" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>RAIN RATE 04 MM/H</span>
+                    <span>WIND VECTOR 045</span>
+                    <span>HUMIDITY 86%</span>
+                    <span>STORM FRONT 021</span>
+                    <span>PRESSURE 1004 HPA</span>
+                    <span>CLOUD BASE 400M</span>
+                    <span>PRECIPITATION 008</span>
+                    <span>WET COURT ACTIVE</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>RAIN RATE 04 MM/H</span>
+                    <span>WIND VECTOR 045</span>
+                    <span>HUMIDITY 86%</span>
+                    <span>STORM FRONT 021</span>
+                    <span>PRESSURE 1004 HPA</span>
+                    <span>CLOUD BASE 400M</span>
+                    <span>PRECIPITATION 008</span>
+                    <span>WET COURT ACTIVE</span>
+                </div>
+            </div>
+            <div class="ticker tennis-info tennis-surface" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>B02–N084</span>
+                    <span>RS–009–26</span>
+                    <span>SURFACE FRICTION 08</span>
+                    <span>IMPACT RESISTANCE</span>
+                    <span>DRAINAGE SYSTEM 04</span>
+                    <span>WATER RESISTANT</span>
+                    <span>EXTERNAL CONDITIONS</span>
+                    <span>MATERIAL INDEX 076</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>B02–N084</span>
+                    <span>RS–009–26</span>
+                    <span>SURFACE FRICTION 08</span>
+                    <span>IMPACT RESISTANCE</span>
+                    <span>DRAINAGE SYSTEM 04</span>
+                    <span>WATER RESISTANT</span>
+                    <span>EXTERNAL CONDITIONS</span>
+                    <span>MATERIAL INDEX 076</span>
+                </div>
+            </div>
+            <div class="ticker tennis-info tennis-traction" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>TRACTION LEVEL 09</span>
+                    <span>SURFACE TEMPERATURE 12°C</span>
+                    <span>MOISTURE CONTROL</span>
+                    <span>GROUND CONTACT 008</span>
+                    <span>NORTHERN SECTOR</span>
+                    <span>SOUTHERN PERIMETER</span>
+                    <span>POSITION 58N</span>
+                    <span>ZONE 037E</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>TRACTION LEVEL 09</span>
+                    <span>SURFACE TEMPERATURE 12°C</span>
+                    <span>MOISTURE CONTROL</span>
+                    <span>GROUND CONTACT 008</span>
+                    <span>NORTHERN SECTOR</span>
+                    <span>SOUTHERN PERIMETER</span>
+                    <span>POSITION 58N</span>
+                    <span>ZONE 037E</span>
+                </div>
+            </div>
+            <div class="ticker tennis-info tennis-match" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>RACKET TENSION 24 KG</span>
+                    <span>BALL SPEED 096</span>
+                    <span>SPIN RATE 1800</span>
+                    <span>RALLY COUNT 012</span>
+                    <span>SERVE VECTOR 032</span>
+                    <span>BASELINE 008</span>
+                    <span>IMPACT POINT 07</span>
+                    <span>MATCH STATUS LIVE</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>RACKET TENSION 24 KG</span>
+                    <span>BALL SPEED 096</span>
+                    <span>SPIN RATE 1800</span>
+                    <span>RALLY COUNT 012</span>
+                    <span>SERVE VECTOR 032</span>
+                    <span>BASELINE 008</span>
+                    <span>IMPACT POINT 07</span>
+                    <span>MATCH STATUS LIVE</span>
+                </div>
+            </div>
+            <div class="ticker tennis-info tennis-location" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>REFERENCE POINT 09</span>
+                    <span>VECTOR ANGLE 045</span>
+                    <span>COORDINATE 078</span>
+                    <span>ORIENTATION 180°</span>
+                    <span>DISTANCE MARKER 24</span>
+                    <span>LOCATION INDEX 004</span>
+                    <span>OPERATIONAL STATUS</span>
+                    <span>SYSTEM ACTIVE</span>
+                    <span>SIGNAL DETECTED</span>
+                    <span>TRANSMISSION 078</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>REFERENCE POINT 09</span>
+                    <span>VECTOR ANGLE 045</span>
+                    <span>COORDINATE 078</span>
+                    <span>ORIENTATION 180°</span>
+                    <span>DISTANCE MARKER 24</span>
+                    <span>LOCATION INDEX 004</span>
+                    <span>OPERATIONAL STATUS</span>
+                    <span>SYSTEM ACTIVE</span>
+                    <span>SIGNAL DETECTED</span>
+                    <span>TRANSMISSION 078</span>
+                </div>
+            </div>
+            <div class="ticker tennis-info tennis-monitoring" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>DATA RECORD 009</span>
+                    <span>CONTROL UNIT 04</span>
+                    <span>SIGNAL FREQUENCY 86</span>
+                    <span>MONITORING SYSTEM</span>
+                    <span>SEQUENCE NO. 027</span>
+                    <span>STATUS CODE 084</span>
+                    <span>RAINY STADIUM 2026</span>
+                    <span>DESIGNED FOR RAIN</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>DATA RECORD 009</span>
+                    <span>CONTROL UNIT 04</span>
+                    <span>SIGNAL FREQUENCY 86</span>
+                    <span>MONITORING SYSTEM</span>
+                    <span>SEQUENCE NO. 027</span>
+                    <span>STATUS CODE 084</span>
+                    <span>RAINY STADIUM 2026</span>
+                    <span>DESIGNED FOR RAIN</span>
+                </div>
+            </div>
+            <picture class="racket racket-left">
+                <source media="(max-width: 599px)" srcset="assets/racket-left-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/racket-left-tablet.svg">
+                <img src="assets/racket-left.svg" alt="">
+            </picture>
+            <picture class="tennis-ball">
+                <source media="(max-width: 599px)" srcset="assets/tennis-ball-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/tennis-ball-tablet.svg">
+                <img src="assets/tennis-ball.svg" alt="">
+            </picture>
+            <picture class="racket racket-right">
+                <source media="(max-width: 599px)" srcset="assets/racket-right-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/racket-right-tablet.svg">
+                <img src="assets/racket-right.svg" alt="">
+            </picture>
+        </section>
+
+        <section class="panel admission" aria-label="Билет">
+            <article class="ticket">
+                <div class="ticket-lines" aria-hidden="true">
+                    <img src="assets/ticket-line-1.svg" alt="">
+                    <img src="assets/ticket-line-2.svg" alt="">
+                    <img src="assets/ticket-line-3.svg" alt="">
+                    <img src="assets/ticket-line-4.svg" alt="">
+                </div>
+                <picture class="ticket-track" aria-hidden="true">
+                    <source media="(max-width: 599px)" srcset="assets/ticket-track-phone.svg">
+                    <img src="assets/ticket-track-tablet.svg" alt="">
+                </picture>
+                <h2 class="label ticket-title">БИЛЕТ</h2>
+                <p class="ticket-stamp">ВЫДАНО</p>
+                <p class="ticket-field ticket-sport">Вихревой теннис</p>
+                <p class="ticket-field ticket-class">Premium</p>
+                <p class="ticket-field ticket-date">СЕГОДНЯ</p>
+            </article>
+            <div class="arrows" aria-hidden="true">
+                <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+        </section>
+
+        <section class="panel energy" aria-label="Используй дождь как энергию">
+            <h2 class="label energy-title">ИСПОЛЬЗУЙ ДОЖДЬ</h2>
+            <picture class="rain-symbol">
+                <source media="(max-width: 599px)" srcset="assets/rain-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/rain-tablet.svg">
+                <img src="assets/rain-desktop.svg" alt="">
+            </picture>
+            <img class="shoe-pattern" src="assets/shoe-pattern.svg" alt="">
+            <img class="shoe-outline" src="assets/shoe-outline.svg" alt="">
+            <picture class="shoe-mobile">
+                <source media="(max-width: 599px)" srcset="assets/shoe-phone.svg">
+                <img src="assets/shoe-tablet.svg" alt="">
+            </picture>
+            <p class="label energy-end">КАК ЭНЕРГИЮ</p>
+            <picture class="energy-symbol">
+                <source media="(max-width: 599px)" srcset="assets/energy-phone.svg">
+                <source media="(max-width: 1023px)" srcset="assets/energy-tablet.svg">
+                <img src="assets/energy-desktop.svg" alt="">
+            </picture>
+            <address class="contact">
+                <span class="site">rainystadium.com</span>
+                <span class="address">г. Тапиокия, проспект Олимпийский, д. 18</span>
+            </address>
+            <div class="caution" aria-label="БУДЬТЕ ОСТОРОЖНЫ, НАДВИГАЕТСЯ ОБЛАСТЬ НИЗКОГО ДАВЛЕНИЯ, ВОЗМОЖНЫ НЕБОЛЬШИЕ ОСАДКИ. НАСТОЯТЕЛЬНО РЕКОМЕНДУЕТСЯ НАСЛАЖДАТЬСЯ СПОРТОМ В РЕЙНИ СТАДИУМ">
+            <div class="ticker caution-track" aria-hidden="true">
+                <div class="ticker-cycle">
+                    <span>БУДЬТЕ ОСТОРОЖНЫ, НАДВИГАЕТСЯ ОБЛАСТЬ НИЗКОГО ДАВЛЕНИЯ, ВОЗМОЖНЫ НЕБОЛЬШИЕ ОСАДКИ. НАСТОЯТЕЛЬНО РЕКОМЕНДУЕТСЯ НАСЛАЖДАТЬСЯ СПОРТОМ В РЕЙНИ СТАДИУМ</span>
+                </div>
+                <div class="ticker-cycle">
+                    <span>БУДЬТЕ ОСТОРОЖНЫ, НАДВИГАЕТСЯ ОБЛАСТЬ НИЗКОГО ДАВЛЕНИЯ, ВОЗМОЖНЫ НЕБОЛЬШИЕ ОСАДКИ. НАСТОЯТЕЛЬНО РЕКОМЕНДУЕТСЯ НАСЛАЖДАТЬСЯ СПОРТОМ В РЕЙНИ СТАДИУМ</span>
+                </div>
+            </div>
+            </div>
+        </section>
     </main>
 </body>
 </html>
