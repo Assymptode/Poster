@@ -313,6 +313,23 @@ body {
     --rain-step: calc(var(--rain-pitch) * 0.53);
     --rain-stroke: min(0.17cqw, 0.25cqh);
     --rain-type: min(1.25cqw, 2.25cqh);
+
+    /* Flight coordinates derive from racket anchors and artwork dimensions,
+       so contacts stay on the racket heads in every aspect ratio. */
+    --rally-duration: 4.8s;
+    --racket-width: min(18cqw, 31.5cqh);
+    --left-racket-x: 15cqw;
+    --left-racket-y: 50cqh;
+    --right-racket-x: 84cqw;
+    --right-racket-y: 51cqh;
+    --ball-width: min(7cqw, 12.5cqh);
+    --left-hit-x: calc(var(--left-racket-x) + var(--racket-width) * 0.07);
+    --left-hit-y: calc(var(--left-racket-y) - var(--racket-width) * 0.59);
+    --right-hit-x: calc(var(--right-racket-x) - var(--racket-width) * 0.07);
+    --right-hit-y: calc(var(--right-racket-y) - var(--racket-width) * 0.59);
+    --apex-x: calc((var(--left-hit-x) + var(--right-hit-x)) / 2);
+    --arc-lift: min(9cqh, 12cqw);
+    --apex-y: calc(min(var(--left-hit-y), var(--right-hit-y)) - var(--arc-lift));
 }
 
 .rain {
@@ -351,27 +368,104 @@ body {
 .racket {
     position: absolute;
     z-index: 1;
-    width: min(18cqw, 31.5cqh);
+    width: var(--racket-width);
 }
 
 .racket-left {
-    left: 15%;
-    top: 50%;
+    left: var(--left-racket-x);
+    top: var(--left-racket-y);
     transform: translate(-50%, -50%) rotate(-20.09deg);
 }
 
 .racket-right {
-    left: 84%;
-    top: 51%;
+    left: var(--right-racket-x);
+    top: var(--right-racket-y);
     transform: translate(-50%, -50%) rotate(-159.91deg) scaleY(-1);
+}
+
+.racket img {
+    transform-origin: 50% 86%;
+    animation: racket-hit var(--rally-duration) ease-in-out infinite;
+}
+
+/* The right racket strikes halfway through the rally. */
+.racket-right img {
+    animation-delay: calc(var(--rally-duration) / -2);
 }
 
 .tennis-ball {
     position: absolute;
-    z-index: 1;
-    left: 50%;
-    top: 18.5%;
-    width: min(7cqw, 12.5cqh);
+    z-index: 2;
+    left: var(--apex-x);
+    top: var(--apex-y);
+    width: var(--ball-width);
+    transform: translate(-50%, -50%);
+    animation:
+        ball-flight-x var(--rally-duration) linear infinite,
+        ball-flight-y var(--rally-duration) linear infinite,
+        ball-depth var(--rally-duration) ease-in-out infinite;
+}
+
+/* Horizontal speed stays nonzero at the apex. Vertical speed decreases to
+   zero on ascent and increases under gravity on descent. */
+@keyframes ball-flight-x {
+    0% {
+        left: var(--left-hit-x);
+        animation-timing-function: cubic-bezier(0.3, 0.55, 0.7, 0.88);
+    }
+    25% {
+        left: var(--apex-x);
+        animation-timing-function: cubic-bezier(0.3, 0.12, 0.7, 0.45);
+    }
+    50% {
+        left: var(--right-hit-x);
+        animation-timing-function: cubic-bezier(0.3, 0.55, 0.7, 0.88);
+    }
+    75% {
+        left: var(--apex-x);
+        animation-timing-function: cubic-bezier(0.3, 0.12, 0.7, 0.45);
+    }
+    100% {
+        left: var(--left-hit-x);
+    }
+}
+
+@keyframes ball-flight-y {
+    0% {
+        top: var(--left-hit-y);
+        animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+    }
+    25% {
+        top: var(--apex-y);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+    }
+    50% {
+        top: var(--right-hit-y);
+        animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+    }
+    75% {
+        top: var(--apex-y);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+    }
+    100% {
+        top: var(--left-hit-y);
+    }
+}
+
+@keyframes ball-depth {
+    0%, 50%, 100% {
+        transform: translate(-50%, -50%) scale(0.68);
+    }
+    25%, 75% {
+        transform: translate(-50%, -50%) scale(1.16);
+    }
+}
+
+@keyframes racket-hit {
+    0%, 100% { transform: rotate(0); }
+    5% { transform: rotate(9deg); }
+    13%, 88% { transform: rotate(0); }
+    94% { transform: rotate(-7deg); }
 }
 
 /* Fourth screen: the ticket is a content grid, and the remaining space is
@@ -764,24 +858,14 @@ body {
     .tennis-location { --row: 6; animation-name: ticker-right; }
     .tennis-monitoring { --row: 7; animation-name: ticker-left; }
 
-    .racket {
-        width: min(28.2cqw, 21cqh);
-    }
-
-    .racket-left {
-        left: 27.5%;
-        top: 39%;
-    }
-
-    .racket-right {
-        left: 71.5%;
-        top: 66.5%;
-    }
-
-    .tennis-ball {
-        left: 53.2%;
-        top: 26.3%;
-        width: min(12.1cqw, 9.1cqh);
+    .tennis {
+        --racket-width: min(28.2cqw, 21cqh);
+        --left-racket-x: 27.5cqw;
+        --left-racket-y: 39cqh;
+        --right-racket-x: 71.5cqw;
+        --right-racket-y: 66.5cqh;
+        --ball-width: min(12.1cqw, 9.1cqh);
+        --arc-lift: min(8cqh, 12cqw);
     }
 
     .admission {
@@ -964,24 +1048,14 @@ body {
         display: none;
     }
 
-    .racket {
-        width: min(37.7cqw, 17.4cqh);
-    }
-
-    .racket-left {
-        left: 34%;
-        top: 30.7%;
-    }
-
-    .racket-right {
-        left: 67%;
-        top: 66.2%;
-    }
-
-    .tennis-ball {
-        left: 72.5%;
-        top: 30.5%;
-        width: min(14.9cqw, 6.9cqh);
+    .tennis {
+        --racket-width: min(37.7cqw, 17.4cqh);
+        --left-racket-x: 34cqw;
+        --left-racket-y: 30.7cqh;
+        --right-racket-x: 67cqw;
+        --right-racket-y: 66.2cqh;
+        --ball-width: min(14.9cqw, 6.9cqh);
+        --arc-lift: min(6.5cqh, 10cqw);
     }
 
     .admission {
@@ -1080,7 +1154,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker {
+    .ticker, .tennis-ball, .racket img {
         animation: none;
     }
 }
