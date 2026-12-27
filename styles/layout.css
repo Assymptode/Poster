@@ -914,10 +914,6 @@ body {
         font-size: min(6.7cqw, 5.15cqh);
     }
 
-    .desktop-period {
-        display: none;
-    }
-
     .court-info {
         font-size: min(1.43cqw, 1.25cqh);
     }
