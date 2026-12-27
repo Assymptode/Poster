@@ -548,27 +548,36 @@ body {
     line-height: 1;
 }
 
+/* Concentric bends share a center, so the lanes remain equally spaced. */
 .ticket-lines {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    left: 34%;
+    height: 46%;
+    container-type: size;
     pointer-events: none;
+    --track-gap: min(9.5cqh, 13cqw);
+    --track-stroke: min(1.8cqh, 2cqw);
+    --track-radius: min(84cqh, 95cqw);
 }
 
-.ticket-lines img {
+.ticket-lines span {
+    --track-offset: calc(var(--track-index) * var(--track-gap));
     position: absolute;
-    height: auto;
+    top: 0;
+    right: 0;
+    left: var(--track-offset);
+    height: calc(100% - var(--track-offset));
+    border-left: var(--track-stroke) solid white;
+    border-bottom: var(--track-stroke) solid white;
+    border-bottom-left-radius: calc(var(--track-radius) - var(--track-offset));
 }
 
-.ticket-lines img:nth-child(1) { right: 0; top: -3%; width: min(62%, 104cqh); }
-.ticket-lines img:nth-child(2) { right: 0; top: -3%; width: min(63.5%, 106.5cqh); }
-.ticket-lines img:nth-child(3) { right: 0; top: -3%; width: min(65%, 109cqh); }
-.ticket-lines img:nth-child(4) { right: 0; top: -3%; width: min(66.5%, 111cqh); }
-
-.ticket-track {
-    display: none;
-    position: absolute;
-    pointer-events: none;
-}
+.ticket-lines span:nth-child(1) { --track-index: 0; }
+.ticket-lines span:nth-child(2) { --track-index: 1; }
+.ticket-lines span:nth-child(3) { --track-index: 2; }
+.ticket-lines span:nth-child(4) { --track-index: 3; }
 
 .ticket-field {
     align-self: center;
@@ -582,12 +591,12 @@ body {
 
 .ticket-sport {
     grid-area: 2 / 1 / 3 / -1;
-    width: 78%;
+    width: 73%;
 }
 
 .ticket-class {
     grid-area: 3 / 1;
-    width: 86%;
+    width: 76%;
 }
 
 .ticket-date {
@@ -921,14 +930,11 @@ body {
     }
 
     .ticket-lines {
-        display: none;
-    }
-
-    .ticket-track {
-        display: block;
         left: 50%;
-        top: -7%;
-        width: min(85%, 60cqh);
+        height: 35%;
+        --track-gap: min(7cqh, 13cqw);
+        --track-stroke: min(1.25cqh, 2cqw);
+        --track-radius: min(78cqh, 95cqw);
     }
 
     .ticket-stamp {
@@ -942,6 +948,10 @@ body {
 
     .ticket-sport {
         width: 100%;
+    }
+
+    .ticket-class {
+        width: 86%;
     }
 
     .arrows {
@@ -1119,10 +1129,12 @@ body {
         padding-inline: 0.75em;
     }
 
-    .ticket-track {
-        top: -1%;
+    .ticket-lines {
         left: 52%;
-        width: min(115%, 49cqh);
+        height: 34%;
+        --track-gap: min(5.8cqh, 13cqw);
+        --track-stroke: min(1cqh, 2cqw);
+        --track-radius: min(72cqh, 95cqw);
     }
 
     .ticket-field {
