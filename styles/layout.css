@@ -375,6 +375,7 @@ body {
     flex: none;
     block-size: 0.72em;
     margin-inline-start: 0.08em;
+    transform: translateX(-0.08em);
 }
 
 .court-rainy .court-typing { --type-in: 1.2s; --type-cycle: 7.3s; }
