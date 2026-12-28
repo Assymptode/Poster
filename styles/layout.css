@@ -151,6 +151,15 @@ body {
     width: min(59cqw, 94cqh);
     aspect-ratio: 750.447 / 762.605;
     overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.basketball:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: -3px;
 }
 
 .basketball-art {
@@ -158,6 +167,16 @@ body {
     left: -3.94%;
     top: 0.67%;
     width: 108.18%;
+    transform-origin: 49.87% 48.7%;
+}
+
+.basketball.is-spinning .basketball-art {
+    animation: basketball-spin 1.8s cubic-bezier(0.55, 0, 0.45, 1) both;
+}
+
+@keyframes basketball-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(720deg); }
 }
 
 .stadium {
@@ -787,29 +806,47 @@ body {
 }
 
 .arrows {
+    --arrow-count: 16;
+    --arrow-pitch: calc(100cqw / var(--arrow-count));
     flex: 1;
     min-height: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(6, minmax(0, 1fr));
     align-items: center;
+    margin-inline: calc(-1 * var(--gutter));
+    overflow: hidden;
     padding-top: 1.8cqh;
 }
 
 .arrows div {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--arrow-gap);
+    gap: calc(var(--arrow-pitch) - var(--arrow-size));
+    animation: arrows-scroll 2s linear infinite;
 }
 
 .arrows div:nth-child(even) {
-    transform: translateX(calc(var(--arrow-gap) / 2));
+    animation-direction: reverse;
+    animation-delay: -1s;
 }
 
-.arrows span {
+.arrows div::before,
+.arrows div::after {
+    content: "";
+}
+
+.arrows span,
+.arrows div::before,
+.arrows div::after {
     flex: 0 0 var(--arrow-size);
     aspect-ratio: 30 / 34.7143;
     background: url("../assets/arrow-desktop.svg") center / contain no-repeat;
+}
+
+@keyframes arrows-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * var(--arrow-pitch))); }
 }
 
 /* Fifth screen: slogans are content-sized flex groups with their symbols.
@@ -932,6 +969,8 @@ body {
     .court-info .court-item-7 {
         display: none;
     }
+
+    .arrows { --arrow-count: 10; }
 
     .arrows span:nth-child(n+11) {
         display: none;
@@ -1137,10 +1176,13 @@ body {
     }
 
     .arrows {
+        --arrow-count: 10;
         padding-top: 2cqh;
     }
 
-    .arrows span {
+    .arrows span,
+    .arrows div::before,
+    .arrows div::after {
         background-image: url("../assets/arrow-tablet.svg");
     }
 
@@ -1332,7 +1374,11 @@ body {
     .ticket-class { grid-area: 3 / 1 / 4 / -1; }
     .ticket-date { grid-area: 4 / 1 / 5 / -1; }
 
-    .arrows span {
+    .arrows { --arrow-count: 7; }
+
+    .arrows span,
+    .arrows div::before,
+    .arrows div::after {
         background-image: url("../assets/arrow-phone.svg");
     }
 
@@ -1386,7 +1432,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball, .court-typing, .court-typing::after {
+    .basketball.is-spinning .basketball-art, .arrows div, .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball, .court-typing, .court-typing::after {
         animation: none;
     }
     .court-typing { --typed-characters: var(--letters); }
