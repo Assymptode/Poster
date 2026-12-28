@@ -311,10 +311,20 @@ body {
 
 
 
-/* Each character occupies its own natural width and enters as a whole. */
+@property --typed-characters {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+/* A shared counter keeps all characters in each label in sequence. */
 .court-typing {
     display: inline;
+    container-name: typing;
     white-space: nowrap;
+    animation:
+        court-type-in var(--type-in, 1.5s) steps(var(--letters, 5), end) both,
+        court-correct var(--type-cycle, 8s) steps(var(--erase-count, 2), end) var(--type-in, 1.5s) infinite;
 }
 
 .court-accessible {
@@ -330,24 +340,31 @@ body {
     display: inline-grid;
     grid-template-columns: 1fr;
     vertical-align: baseline;
-    animation: court-character-in 1ms step-end calc(var(--character-index) * 0.14s) both;
 }
+
+@container typing style(--typed-characters: 0) { .court-character:nth-child(n+1) { display: none; } }
+@container typing style(--typed-characters: 1) { .court-character:nth-child(n+2) { display: none; } }
+@container typing style(--typed-characters: 2) { .court-character:nth-child(n+3) { display: none; } }
+@container typing style(--typed-characters: 3) { .court-character:nth-child(n+4) { display: none; } }
+@container typing style(--typed-characters: 4) { .court-character:nth-child(n+5) { display: none; } }
+@container typing style(--typed-characters: 5) { .court-character:nth-child(n+6) { display: none; } }
+@container typing style(--typed-characters: 6) { .court-character:nth-child(n+7) { display: none; } }
+@container typing style(--typed-characters: 7) { .court-character:nth-child(n+8) { display: none; } }
+@container typing style(--typed-characters: 8) { .court-character:nth-child(n+9) { display: none; } }
+@container typing style(--typed-characters: 9) { .court-character:nth-child(n+10) { display: none; } }
+@container typing style(--typed-characters: 10) { .court-character:nth-child(n+11) { display: none; } }
+@container typing style(--typed-characters: 11) { .court-character:nth-child(n+12) { display: none; } }
+@container typing style(--typed-characters: 12) { .court-character:nth-child(n+13) { display: none; } }
+@container typing style(--typed-characters: 13) { .court-character:nth-child(n+14) { display: none; } }
+@container typing style(--typed-characters: 14) { .court-character:nth-child(n+15) { display: none; } }
+@container typing style(--typed-characters: 15) { .court-character:nth-child(n+16) { display: none; } }
+@container typing style(--typed-characters: 16) { .court-character:nth-child(n+17) { display: none; } }
 
 .court-character > span {
     min-width: 0;
     overflow: hidden;
     white-space: pre;
 }
-
-.court-erase-1, .court-erase-2, .court-erase-3 {
-    animation:
-        court-character-in 1ms step-end calc(var(--character-index) * 0.14s) both,
-        var(--erase-animation) var(--type-cycle, 8s) step-end var(--type-in, 1.5s) infinite;
-}
-
-.court-erase-1 { --erase-animation: court-erase-one; }
-.court-erase-2 { --erase-animation: court-erase-two; }
-.court-erase-3 { --erase-animation: court-erase-three; }
 
 .court-typing::after {
     content: "";
@@ -367,7 +384,25 @@ body {
     flex: none;
 }
 
-.court-water .court-character > span {
+.court-water @container typing style(--typed-characters: 0) { .court-character:nth-child(n+1) { display: none; } }
+@container typing style(--typed-characters: 1) { .court-character:nth-child(n+2) { display: none; } }
+@container typing style(--typed-characters: 2) { .court-character:nth-child(n+3) { display: none; } }
+@container typing style(--typed-characters: 3) { .court-character:nth-child(n+4) { display: none; } }
+@container typing style(--typed-characters: 4) { .court-character:nth-child(n+5) { display: none; } }
+@container typing style(--typed-characters: 5) { .court-character:nth-child(n+6) { display: none; } }
+@container typing style(--typed-characters: 6) { .court-character:nth-child(n+7) { display: none; } }
+@container typing style(--typed-characters: 7) { .court-character:nth-child(n+8) { display: none; } }
+@container typing style(--typed-characters: 8) { .court-character:nth-child(n+9) { display: none; } }
+@container typing style(--typed-characters: 9) { .court-character:nth-child(n+10) { display: none; } }
+@container typing style(--typed-characters: 10) { .court-character:nth-child(n+11) { display: none; } }
+@container typing style(--typed-characters: 11) { .court-character:nth-child(n+12) { display: none; } }
+@container typing style(--typed-characters: 12) { .court-character:nth-child(n+13) { display: none; } }
+@container typing style(--typed-characters: 13) { .court-character:nth-child(n+14) { display: none; } }
+@container typing style(--typed-characters: 14) { .court-character:nth-child(n+15) { display: none; } }
+@container typing style(--typed-characters: 15) { .court-character:nth-child(n+16) { display: none; } }
+@container typing style(--typed-characters: 16) { .court-character:nth-child(n+17) { display: none; } }
+
+.court-character > span {
     min-inline-size: 0;
 }
 
@@ -378,30 +413,21 @@ body {
     transform: translateX(-0.08em);
 }
 
-.court-rainy .court-typing { --type-in: 1.2s; --type-cycle: 7.3s; }
-.court-stadium .court-typing { --type-in: 2s; --type-cycle: 8.7s; }
-.court-try .court-typing { --type-in: 1.7s; --type-cycle: 9.4s; }
-.court-water .court-typing { --type-in: 1.1s; --type-cycle: 6.8s; }
-.court-win .court-typing { --type-in: 2.8s; --type-cycle: 10.1s; }
+.court-rainy .court-typing { --letters: 5; --erase-count: 2; --type-in: 1.2s; --type-cycle: 7.3s; }
+.court-stadium .court-typing { --letters: 10; --erase-count: 3; --type-in: 2s; --type-cycle: 8.7s; }
+.court-try .court-typing { --letters: 8; --erase-count: 2; --type-in: 1.7s; --type-cycle: 9.4s; }
+.court-water .court-typing { --letters: 4; --erase-count: 1; --type-in: 1.1s; --type-cycle: 6.8s; }
+.court-win .court-typing { --letters: 17; --erase-count: 3; --type-in: 2.8s; --type-cycle: 10.1s; }
 
-@keyframes court-character-in {
-    from { grid-template-columns: 0fr; }
-    to { grid-template-columns: 1fr; }
+@keyframes court-type-in {
+    from { --typed-characters: 0; }
+    to { --typed-characters: var(--letters); }
 }
 
-@keyframes court-erase-one {
-    0%, 68% { grid-template-columns: 1fr; }
-    48% { grid-template-columns: 0fr; }
-}
-
-@keyframes court-erase-two {
-    0%, 64% { grid-template-columns: 1fr; }
-    52% { grid-template-columns: 0fr; }
-}
-
-@keyframes court-erase-three {
-    0%, 60% { grid-template-columns: 1fr; }
-    56% { grid-template-columns: 0fr; }
+@keyframes court-correct {
+    0%, 45% { --typed-characters: var(--letters); }
+    55%, 62% { --typed-characters: calc(var(--letters) - var(--erase-count)); }
+    72%, 100% { --typed-characters: var(--letters); }
 }
 
 @keyframes court-cursor-in {
@@ -1358,8 +1384,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball, .court-character, .court-typing::after {
+    .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball, .court-typing, .court-typing::after {
         animation: none;
     }
+    .court-typing { --typed-characters: var(--letters); }
     .court-typing::after { opacity: 0; }
 }
