@@ -2,7 +2,11 @@
 <g id="Mask group">
 <mask id="mask0_0_6" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="833" height="415">
 <g id="Frame 2087327625">
-<rect width="833" height="415" fill="url(#pattern0_0_6)"/>
+<rect width="833" height="415" fill="url(#pattern0_0_6-rain-0)"/>
+<rect width="833" height="415" fill="url(#pattern0_0_6-rain-1)"/>
+<rect width="833" height="415" fill="url(#pattern0_0_6-rain-2)"/>
+<rect width="833" height="415" fill="url(#pattern0_0_6-rain-3)"/>
+<rect width="833" height="415" fill="url(#pattern0_0_6-rain-4)"/>
 </g>
 </mask>
 <g mask="url(#mask0_0_6)">
@@ -10,9 +14,49 @@
 </g>
 </g>
 <defs>
-<pattern id="pattern0_0_6" patternUnits="userSpaceOnUse" patternTransform="matrix(41.391 0 0 55.845 -1.33317e-06 0)" preserveAspectRatio="none" viewBox="-2.96261e-06 0 91.98 124.1" width="1" height="1">
-<g id="pattern0_0_6_inner">
-<line id="Line 179" x1="65.0085" y1="1.48863" x2="2.00847" y2="86.4886" fill="none" stroke-width="5" stroke="#0000A8"/>
-</g>
+<pattern id="pattern0_0_6-rain-0" patternUnits="userSpaceOnUse" patternTransform="matrix(41.391 0 0 55.845 -1.33317e-06 0)" preserveAspectRatio="none" viewBox="0 0 459.9 620.5" width="5" height="5">
+<animate attributeName="y" from="0" to="5" dur="1.63s" begin="-0.12s" repeatCount="indefinite"/>
+<animate attributeName="x" from="0" to="-5" dur="1.63s" begin="-0.12s" repeatCount="indefinite"/>
+<line x1="69.01" y1="15.45" x2="12.08" y2="92.25" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="437.45" y1="139.68" x2="378.18" y2="219.65" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="344.26" y1="265.71" x2="282.15" y2="349.50" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="258.53" y1="382.23" x2="199.14" y2="462.35" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="169.13" y1="514.97" x2="107.20" y2="598.54" fill="none" stroke-width="5" stroke="#0000A8"/>
+</pattern>
+<pattern id="pattern0_0_6-rain-1" patternUnits="userSpaceOnUse" patternTransform="matrix(41.391 0 0 55.845 -1.33317e-06 0)" preserveAspectRatio="none" viewBox="0 0 459.9 620.5" width="5" height="5">
+<animate attributeName="y" from="0" to="5" dur="1.75s" begin="-0.93s" repeatCount="indefinite"/>
+<animate attributeName="x" from="0" to="-5" dur="1.75s" begin="-0.93s" repeatCount="indefinite"/>
+<line x1="161.88" y1="9.62" x2="104.17" y2="87.48" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="73.12" y1="132.84" x2="11.13" y2="216.48" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="440.95" y1="261.62" x2="383.27" y2="339.44" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="346.62" y1="384.42" x2="289.50" y2="461.49" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="256.18" y1="515.60" x2="195.25" y2="597.80" fill="none" stroke-width="5" stroke="#0000A8"/>
+</pattern>
+<pattern id="pattern0_0_6-rain-2" patternUnits="userSpaceOnUse" patternTransform="matrix(41.391 0 0 55.845 -1.33317e-06 0)" preserveAspectRatio="none" viewBox="0 0 459.9 620.5" width="5" height="5">
+<animate attributeName="y" from="0" to="5" dur="1.68s" begin="-1.67s" repeatCount="indefinite"/>
+<animate attributeName="x" from="0" to="-5" dur="1.68s" begin="-1.67s" repeatCount="indefinite"/>
+<line x1="257.18" y1="10.36" x2="198.29" y2="89.81" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="154.59" y1="141.70" x2="98.52" y2="217.35" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="72.20" y1="260.90" x2="10.11" y2="344.67" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="439.47" y1="389.58" x2="379.79" y2="470.11" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="342.75" y1="512.65" x2="287.86" y2="586.70" fill="none" stroke-width="5" stroke="#0000A8"/>
+</pattern>
+<pattern id="pattern0_0_6-rain-3" patternUnits="userSpaceOnUse" patternTransform="matrix(41.391 0 0 55.845 -1.33317e-06 0)" preserveAspectRatio="none" viewBox="0 0 459.9 620.5" width="5" height="5">
+<animate attributeName="y" from="0" to="5" dur="1.84s" begin="-0.47s" repeatCount="indefinite"/>
+<animate attributeName="x" from="0" to="-5" dur="1.84s" begin="-0.47s" repeatCount="indefinite"/>
+<line x1="341.42" y1="10.32" x2="285.22" y2="86.16" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="254.69" y1="142.55" x2="194.29" y2="224.03" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="167.38" y1="256.96" x2="105.75" y2="340.10" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="74.40" y1="388.37" x2="15.01" y2="468.50" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="432.84" y1="512.44" x2="376.76" y2="588.11" fill="none" stroke-width="5" stroke="#0000A8"/>
+</pattern>
+<pattern id="pattern0_0_6-rain-4" patternUnits="userSpaceOnUse" patternTransform="matrix(41.391 0 0 55.845 -1.33317e-06 0)" preserveAspectRatio="none" viewBox="0 0 459.9 620.5" width="5" height="5">
+<animate attributeName="y" from="0" to="5" dur="1.71s" begin="-2.04s" repeatCount="indefinite"/>
+<animate attributeName="x" from="0" to="-5" dur="1.71s" begin="-2.04s" repeatCount="indefinite"/>
+<line x1="432.47" y1="13.91" x2="375.47" y2="90.81" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="343.91" y1="133.12" x2="282.61" y2="215.83" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="259.82" y1="266.61" x2="197.72" y2="350.39" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="157.60" y1="382.79" x2="102.18" y2="457.57" fill="none" stroke-width="5" stroke="#0000A8"/>
+<line x1="69.48" y1="515.52" x2="9.05" y2="597.05" fill="none" stroke-width="5" stroke="#0000A8"/>
 </pattern></defs>
 </svg>
