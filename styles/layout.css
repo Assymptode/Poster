@@ -496,6 +496,8 @@ body {
     mask-image: repeating-linear-gradient(to bottom,
         black 0 calc(var(--rain-pitch) * 0.73),
         transparent calc(var(--rain-pitch) * 0.73) var(--rain-pitch));
+    mask-size: 100% calc(100% - 2px);
+    mask-repeat: no-repeat;
 }
 
 .tennis-info {
