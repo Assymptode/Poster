@@ -361,11 +361,22 @@ body {
         court-cursor-cycle var(--type-cycle, 8s) steps(1, end) var(--type-in, 1.5s) infinite;
 }
 
-.court-water .court-typing::after {
-    block-size: 0.6em;
-    margin-inline-start: 0.08em;
-    transform: translateX(-0.14em);
+.court-water .court-typing {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
 }
+
+.court-water .court-character > span {
+    min-inline-size: 0;
+}
+
+.court-water .court-typing::after {
+    flex: none;
+    block-size: 0.72em;
+    margin-inline-start: 0.08em;
+}
+
 .court-rainy .court-typing { --type-in: 1.2s; --type-cycle: 7.3s; }
 .court-stadium .court-typing { --type-in: 2s; --type-cycle: 8.7s; }
 .court-try .court-typing { --type-in: 1.7s; --type-cycle: 9.4s; }
