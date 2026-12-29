@@ -94,3 +94,1346 @@ body {
     from { transform: translateX(-50%); }
     to { transform: translateX(0); }
 }
+
+/* First screen: the title, ball and stadium have independent anchors. */
+.hero {
+    --hero-inset: max(0px, calc((100cqw - 180cqh) / 5));
+}
+.hero-top, .hero-bottom {
+    --duration: 50s;
+    left: -20cqw;
+    z-index: 3;
+}
+
+.hero-top {
+    top: 0;
+    animation-name: ticker-right;
+}
+
+.hero-bottom {
+    bottom: 0;
+}
+
+.hero-title {
+    --title-size: min(12.1cqw, 24cqh, calc(19.4cqh + var(--hero-inset) * 0.3));
+    position: absolute;
+    top: 3cqh;
+    left: var(--hero-inset);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.7cqh;
+    font-size: var(--title-size);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.10em;
+}
+
+.hero-title span {
+    display: block;
+    width: max-content;
+    padding: 0.025em 0.10em 0.04em;
+    border: 0.03em solid var(--blue);
+    color: var(--blue);
+    background: var(--white);
+}
+
+.hero-title span + span {
+    margin-left: 1.8cqw;
+}
+
+.basketball {
+    position: absolute;
+    right: calc(1.8cqw + var(--hero-inset));
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(59cqw, 94cqh);
+    aspect-ratio: 750.447 / 762.605;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.basketball:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: -3px;
+}
+
+.basketball-art {
+    position: absolute;
+    left: -3.94%;
+    top: 0.67%;
+    width: 108.18%;
+    transform-origin: 49.87% 48.7%;
+    transform: rotate(720deg);
+    transition: transform 1.8s cubic-bezier(0.55, 0, 0.45, 1);
+}
+
+.basketball:active .basketball-art {
+    transform: rotate(0deg);
+    transition: none;
+}
+
+.stadium {
+    position: absolute;
+    bottom: 7cqh;
+    left: calc(var(--gutter) + var(--hero-inset));
+    width: min(33cqw, 52.5cqh);
+}
+
+/* Second screen: the court stretches to its available area; the court lines
+   and labels share a coordinate system based on the court's actual bounds. */
+.court {
+    --field-top: min(2.2cqw, 3.8cqh);
+    --field-bottom: min(2.2cqw, 3.8cqh);
+    --court-type: min(2.82cqw, 5cqh);
+    --court-label-height: calc(var(--court-type) * 1.04);
+    --court-circle: min(14.4cqw, 25.5cqh);
+    --dot-step: min(1.875cqw, 3.33cqh);
+    --dot-size: calc(var(--dot-step) / 6);
+}
+
+.court-grid {
+    position: absolute;
+    inset: var(--field-top) var(--gutter) var(--field-bottom);
+    --quarter-line: 25%;
+    --far-quarter-line: 75%;
+    --half-line: 50%;
+    --goal-width: 20.6%;
+    box-shadow: inset 0 0 0 var(--stroke) white;
+}
+
+.court-grid::before {
+    content: "";
+    position: absolute;
+    inset: var(--stroke);
+    background-image: repeating-linear-gradient(to right,
+        transparent 0 calc(var(--dot-step) / 2),
+        white calc(var(--dot-step) / 2) calc(var(--dot-step) / 2 + var(--dot-size)),
+        transparent calc(var(--dot-step) / 2 + var(--dot-size)) var(--dot-step));
+    mask-image: repeating-linear-gradient(to bottom,
+        transparent 0 calc(var(--dot-step) / 2),
+        black calc(var(--dot-step) / 2) calc(var(--dot-step) / 2 + var(--dot-size)),
+        transparent calc(var(--dot-step) / 2 + var(--dot-size)) var(--dot-step));
+}
+
+/* Each divider and its neighboring label use the exact same anchor.
+   Single filled rules avoid rounding differences from percentage borders. */
+.court-quarter, .court-half {
+    position: absolute;
+    background: white;
+}
+
+.court-quarter {
+    top: 0;
+    bottom: 0;
+    width: var(--stroke);
+}
+
+.court-quarter.left {
+    left: var(--quarter-line);
+}
+
+.court-quarter.right {
+    left: var(--far-quarter-line);
+}
+
+.court-half {
+    left: 0;
+    right: 0;
+    top: var(--half-line);
+    height: var(--stroke);
+}
+
+.court-goal {
+    position: absolute;
+    border: var(--stroke) solid white;
+    top: var(--half-line);
+    width: var(--goal-width);
+    height: 50%;
+    transform: translateY(-50%);
+}
+
+.court-goal.left {
+    left: 0;
+}
+
+.court-goal.right {
+    right: 0;
+}
+
+.court-circle, .court-ball {
+    position: absolute;
+    left: 50%;
+    top: var(--half-line);
+    transform: translate(-50%, -50%);
+}
+
+.court-circle {
+    width: var(--court-circle);
+}
+
+.court-ball {
+    width: calc(var(--court-circle) * 0.188);
+}
+
+.court .label {
+    position: absolute;
+    font-size: var(--court-type);
+    height: var(--court-label-height);
+    padding-inline: 0.16em;
+    white-space: nowrap;
+}
+
+.court-rainy {
+    left: 0;
+    top: 0;
+}
+
+.court-stadium {
+    left: 0;
+    bottom: calc(100% - var(--half-line));
+    width: var(--goal-width);
+}
+
+.court .court-stadium {
+    font-size: min(var(--court-type), 2.75cqw);
+}
+
+.court-try {
+    right: calc(100% - var(--far-quarter-line));
+    bottom: calc(100% - var(--half-line));
+}
+
+.court .court-water {
+    left: calc(var(--far-quarter-line) + var(--stroke));
+    top: calc(var(--half-line) + var(--stroke));
+    width: var(--court-label-height);
+    height: auto;
+    padding-block: 0.10em;
+    writing-mode: vertical-rl;
+}
+
+.court .court-win {
+    left: calc(var(--quarter-line) + var(--stroke));
+    bottom: 0;
+    height: auto;
+    min-height: 1.32em;
+    line-height: 1.15;
+    padding-block: 0.06em;
+}
+
+
+
+@property --typed-characters {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+/* A shared counter keeps all characters in each label in sequence. */
+.court-typing {
+    display: inline;
+    container-name: typing;
+    white-space: nowrap;
+    animation:
+        court-type-in var(--type-in, 1.5s) steps(var(--letters, 5), end) both,
+        court-correct var(--type-cycle, 8s) steps(var(--erase-count, 2), end) var(--type-in, 1.5s) infinite;
+}
+
+.court-accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.court-character {
+    display: inline-grid;
+    grid-template-columns: 1fr;
+    vertical-align: baseline;
+}
+
+@container typing style(--typed-characters: 0) { .court-character:nth-child(n+1) { display: none; } }
+@container typing style(--typed-characters: 1) { .court-character:nth-child(n+2) { display: none; } }
+@container typing style(--typed-characters: 2) { .court-character:nth-child(n+3) { display: none; } }
+@container typing style(--typed-characters: 3) { .court-character:nth-child(n+4) { display: none; } }
+@container typing style(--typed-characters: 4) { .court-character:nth-child(n+5) { display: none; } }
+@container typing style(--typed-characters: 5) { .court-character:nth-child(n+6) { display: none; } }
+@container typing style(--typed-characters: 6) { .court-character:nth-child(n+7) { display: none; } }
+@container typing style(--typed-characters: 7) { .court-character:nth-child(n+8) { display: none; } }
+@container typing style(--typed-characters: 8) { .court-character:nth-child(n+9) { display: none; } }
+@container typing style(--typed-characters: 9) { .court-character:nth-child(n+10) { display: none; } }
+@container typing style(--typed-characters: 10) { .court-character:nth-child(n+11) { display: none; } }
+@container typing style(--typed-characters: 11) { .court-character:nth-child(n+12) { display: none; } }
+@container typing style(--typed-characters: 12) { .court-character:nth-child(n+13) { display: none; } }
+@container typing style(--typed-characters: 13) { .court-character:nth-child(n+14) { display: none; } }
+@container typing style(--typed-characters: 14) { .court-character:nth-child(n+15) { display: none; } }
+@container typing style(--typed-characters: 15) { .court-character:nth-child(n+16) { display: none; } }
+@container typing style(--typed-characters: 16) { .court-character:nth-child(n+17) { display: none; } }
+
+.court-character > span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: pre;
+}
+
+.court-typing::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.06em;
+    block-size: 0.8em;
+    background: var(--blue);
+    vertical-align: middle;
+    animation:
+        court-cursor-in var(--type-in, 1.5s) steps(1, end) both,
+        court-cursor-cycle var(--type-cycle, 8s) steps(1, end) var(--type-in, 1.5s) infinite;
+}
+
+.court-water .court-typing {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+}
+
+.court-water @container typing style(--typed-characters: 0) { .court-character:nth-child(n+1) { display: none; } }
+@container typing style(--typed-characters: 1) { .court-character:nth-child(n+2) { display: none; } }
+@container typing style(--typed-characters: 2) { .court-character:nth-child(n+3) { display: none; } }
+@container typing style(--typed-characters: 3) { .court-character:nth-child(n+4) { display: none; } }
+@container typing style(--typed-characters: 4) { .court-character:nth-child(n+5) { display: none; } }
+@container typing style(--typed-characters: 5) { .court-character:nth-child(n+6) { display: none; } }
+@container typing style(--typed-characters: 6) { .court-character:nth-child(n+7) { display: none; } }
+@container typing style(--typed-characters: 7) { .court-character:nth-child(n+8) { display: none; } }
+@container typing style(--typed-characters: 8) { .court-character:nth-child(n+9) { display: none; } }
+@container typing style(--typed-characters: 9) { .court-character:nth-child(n+10) { display: none; } }
+@container typing style(--typed-characters: 10) { .court-character:nth-child(n+11) { display: none; } }
+@container typing style(--typed-characters: 11) { .court-character:nth-child(n+12) { display: none; } }
+@container typing style(--typed-characters: 12) { .court-character:nth-child(n+13) { display: none; } }
+@container typing style(--typed-characters: 13) { .court-character:nth-child(n+14) { display: none; } }
+@container typing style(--typed-characters: 14) { .court-character:nth-child(n+15) { display: none; } }
+@container typing style(--typed-characters: 15) { .court-character:nth-child(n+16) { display: none; } }
+@container typing style(--typed-characters: 16) { .court-character:nth-child(n+17) { display: none; } }
+
+.court-character > span {
+    min-inline-size: 0;
+}
+
+.court-water .court-typing::after {
+    flex: none;
+    block-size: 0.72em;
+    margin-inline-start: 0.08em;
+    transform: translateX(-0.08em);
+}
+
+.court-rainy .court-typing { --letters: 5; --erase-count: 2; --type-in: 1.2s; --type-cycle: 7.3s; }
+.court-stadium .court-typing { --letters: 10; --erase-count: 3; --type-in: 2s; --type-cycle: 8.7s; }
+.court-try .court-typing { --letters: 8; --erase-count: 2; --type-in: 1.7s; --type-cycle: 9.4s; }
+.court-water .court-typing { --letters: 4; --erase-count: 1; --type-in: 1.1s; --type-cycle: 6.8s; }
+.court-win .court-typing { --letters: 17; --erase-count: 3; --type-in: 2.8s; --type-cycle: 10.1s; }
+
+@keyframes court-type-in {
+    from { --typed-characters: 0; }
+    to { --typed-characters: var(--letters); }
+}
+
+@keyframes court-correct {
+    0%, 45% { --typed-characters: var(--letters); }
+    55%, 62% { --typed-characters: calc(var(--letters) - var(--erase-count)); }
+    72%, 100% { --typed-characters: var(--letters); }
+}
+
+@keyframes court-cursor-in {
+    0%, 40%, 80% { opacity: 1; }
+    20%, 60%, 100% { opacity: 0; }
+}
+
+@keyframes court-cursor-cycle {
+    0%, 41%, 49%, 57%, 65%, 73% { opacity: 0; }
+    45%, 53%, 61%, 69% { opacity: 1; }
+}
+
+.court-info {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    overflow: hidden;
+    font-size: min(0.68cqw, 1.15cqh);
+}
+
+.court-info.first {
+    bottom: calc(var(--field-bottom) * 0.54);
+}
+
+.court-info.second {
+    bottom: calc(var(--field-bottom) * 0.10);
+}
+
+/* Third screen: rain pitch is derived from the available height. Text lives
+   in the same interval grid, so every line stays inside a rain gap. */
+.tennis {
+    --rain-rows: 6;
+    --rain-inset: 1.8cqh;
+    --rain-pitch: calc((100cqh - 2 * var(--rain-inset)) / var(--rain-rows));
+    --rain-step: calc(var(--rain-pitch) * 0.53);
+    --rain-stroke: min(0.17cqw, 0.25cqh);
+    --rain-type: min(1.25cqw, 2.25cqh);
+
+    /* Flight coordinates derive from racket anchors and artwork dimensions,
+       so contacts stay on the racket heads in every aspect ratio. */
+    --rally-duration: 4.8s;
+    --racket-width: min(18cqw, 31.5cqh);
+    --left-racket-x: 15cqw;
+    --left-racket-y: 50cqh;
+    --right-racket-x: 84cqw;
+    --right-racket-y: 51cqh;
+    --ball-width: min(7cqw, 12.5cqh);
+    --left-hit-x: calc(var(--left-racket-x) + var(--racket-width) * 0.07);
+    --left-hit-y: calc(var(--left-racket-y) - var(--racket-width) * 0.59);
+    --right-hit-x: calc(var(--right-racket-x) - var(--racket-width) * 0.07);
+    --right-hit-y: calc(var(--right-racket-y) - var(--racket-width) * 0.59);
+    --apex-x: calc((var(--left-hit-x) + var(--right-hit-x)) / 2);
+    --arc-lift: min(9cqh, 12cqw);
+    --apex-y: calc(min(var(--left-hit-y), var(--right-hit-y)) - var(--arc-lift));
+}
+
+.rain {
+    position: absolute;
+    inset: var(--rain-inset) 0;
+    background-image: linear-gradient(118deg,
+        transparent calc(50% - var(--rain-stroke) / 2),
+        white calc(50% - var(--rain-stroke) / 2)
+              calc(50% + var(--rain-stroke) / 2),
+        transparent calc(50% + var(--rain-stroke) / 2));
+    background-size: var(--rain-step) var(--rain-pitch);
+    mask-image: repeating-linear-gradient(to bottom,
+        black 0 calc(var(--rain-pitch) * 0.73),
+        transparent calc(var(--rain-pitch) * 0.73) var(--rain-pitch));
+    mask-size: 100% calc(100% - 2px);
+    mask-repeat: no-repeat;
+}
+
+.tennis-info {
+    --duration: 55s;
+    --ticker-gap: min(12cqw, 18cqh);
+    top: calc(var(--rain-inset) + var(--rain-pitch) * (var(--row) + 0.865) - var(--rain-type) * 0.6);
+    left: -32cqw;
+    font-size: var(--rain-type);
+    animation-name: ticker-right;
+}
+
+.tennis-session { --row: 0; left: -26cqw; }
+.tennis-codes { --row: 1; left: -31cqw; animation-name: ticker-left; }
+.tennis-surface { --row: 2; left: -34cqw; }
+.tennis-traction { --row: 3; left: -29cqw; animation-name: ticker-left; }
+.tennis-location { --row: 4; left: -26cqw; }
+
+.tennis-weather, .tennis-match, .tennis-monitoring {
+    display: none;
+}
+
+.racket {
+    position: absolute;
+    z-index: 1;
+    width: var(--racket-width);
+}
+
+.racket-left {
+    left: var(--left-racket-x);
+    top: var(--left-racket-y);
+    transform: translate(-50%, -50%) rotate(-20.09deg);
+}
+
+.racket-right {
+    left: var(--right-racket-x);
+    top: var(--right-racket-y);
+    transform: translate(-50%, -50%) rotate(-159.91deg) scaleY(-1);
+}
+
+.racket img {
+    transform-origin: 50% 86%;
+    animation: racket-hit var(--rally-duration) ease-in-out infinite;
+}
+
+/* The right racket strikes halfway through the rally. */
+.racket-right img {
+    animation-delay: calc(var(--rally-duration) / -2);
+}
+
+.tennis-ball {
+    position: absolute;
+    z-index: 2;
+    left: var(--apex-x);
+    top: var(--apex-y);
+    width: var(--ball-width);
+    transform: translate(-50%, -50%);
+    animation:
+        ball-flight-x var(--rally-duration) linear infinite,
+        ball-flight-y var(--rally-duration) linear infinite,
+        ball-depth var(--rally-duration) ease-in-out infinite;
+}
+
+.tennis-ball img {
+    transform-origin: center;
+    animation: ball-spin calc(var(--rally-duration) / 2) linear infinite alternate;
+}
+
+@keyframes ball-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(540deg); }
+}
+/* Horizontal speed stays nonzero at the apex. Vertical speed decreases to
+   zero on ascent and increases under gravity on descent. */
+@keyframes ball-flight-x {
+    0% {
+        left: var(--left-hit-x);
+        animation-timing-function: cubic-bezier(0.33, 0.43, 0.67, 0.78);
+    }
+    25% {
+        left: var(--apex-x);
+        animation-timing-function: cubic-bezier(0.33, 0.22, 0.67, 0.57);
+    }
+    50% {
+        left: var(--right-hit-x);
+        animation-timing-function: cubic-bezier(0.33, 0.43, 0.67, 0.78);
+    }
+    75% {
+        left: var(--apex-x);
+        animation-timing-function: cubic-bezier(0.33, 0.22, 0.67, 0.57);
+    }
+    100% {
+        left: var(--left-hit-x);
+    }
+}
+
+@keyframes ball-flight-y {
+    0% {
+        top: var(--left-hit-y);
+        animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+    }
+    25% {
+        top: var(--apex-y);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+    }
+    50% {
+        top: var(--right-hit-y);
+        animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+    }
+    75% {
+        top: var(--apex-y);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+    }
+    100% {
+        top: var(--left-hit-y);
+    }
+}
+
+@keyframes ball-depth {
+    0%, 50%, 100% {
+        transform: translate(-50%, -50%) scale(0.68);
+    }
+    25%, 75% {
+        transform: translate(-50%, -50%) scale(1.16);
+    }
+}
+
+@keyframes racket-hit {
+    0% { transform: rotate(0); }
+    5% { transform: rotate(9deg); }
+    13%, 100% { transform: rotate(0); }
+}
+
+/* Fourth screen: the ticket is a content grid, and the remaining space is
+   distributed among six rows of arrows. */
+.admission {
+    --ticket-type: min(2.4cqw, 4.25cqh);
+    --ticket-title-size: min(4cqw, 7cqh);
+    --ticket-stamp-size: min(2.15cqw, 3.85cqh);
+    --ticket-padding: min(3.2cqw, 5.4cqh);
+    --arrow-size: min(2.35cqw, 4.8cqh);
+    --arrow-gap: min(2.8cqw, 6cqh);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: min(1.5cqh, 1.2cqw) var(--gutter) min(2.2cqh, 1.1cqw);
+}
+
+.ticket {
+    position: relative;
+    flex: 0 0 54%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr 1fr;
+    column-gap: min(12cqw, 16cqh);
+    padding: var(--ticket-padding);
+    border: min(0.45cqw, 0.8cqh) solid white;
+    overflow: hidden;
+}
+
+.ticket-title, .ticket-stamp, .ticket-field {
+    position: relative;
+    z-index: 1;
+}
+
+.ticket-title {
+    grid-area: 1 / 1;
+    align-self: start;
+    font-size: var(--ticket-title-size);
+    padding: 0.02em 0.10em;
+}
+
+.ticket-stamp {
+    grid-area: 1 / 2;
+    justify-self: end;
+    align-self: start;
+    padding: 0.42em 1.1em;
+    border: min(0.24cqw, 0.43cqh) solid white;
+    font-size: var(--ticket-stamp-size);
+    font-weight: 700;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* Concentric bends share a center, so the lanes remain equally spaced. */
+.ticket-lines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 34%;
+    height: 46%;
+    container-type: size;
+    pointer-events: none;
+    --track-gap: min(9.5cqh, 13cqw);
+    --track-stroke: min(1.8cqh, 2cqw);
+    --track-radius: min(84cqh, 95cqw);
+}
+
+.ticket-lane {
+    --track-offset: calc(var(--track-index) * var(--track-gap));
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: var(--track-offset);
+    height: calc(100% - var(--track-offset));
+    border-left: var(--track-stroke) solid white;
+    border-bottom: var(--track-stroke) solid white;
+    border-bottom-left-radius: calc(var(--track-radius) - var(--track-offset));
+}
+
+.ticket-lane:nth-child(1) { --track-index: 0; }
+.ticket-lane:nth-child(2) { --track-index: 1; }
+.ticket-lane:nth-child(3) { --track-index: 2; }
+.ticket-lane:nth-child(4) { --track-index: 3; }
+/* Each ball follows the center of the gap between two concentric lanes. */
+.ticket-ball {
+    --lane-index: 0;
+    --ball-size: calc(var(--track-gap) * 0.62);
+    --lane-x: calc((var(--lane-index) + 0.5) * var(--track-gap) + var(--track-stroke) / 2);
+    --lane-y: calc(100% - var(--lane-x));
+    --lane-radius: calc(var(--track-radius) - var(--lane-x));
+    --race-duration: 5.4s;
+    --race-delay: -0.28s;
+    position: absolute;
+    top: calc(var(--lane-y) - var(--ball-size) / 2);
+    right: calc(var(--ball-size) * (2 - var(--lane-index) * 0.5));
+    width: var(--ball-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.ticket-ball:nth-last-child(2) {
+    --lane-index: 1;
+    --race-duration: 5.7s;
+    --race-delay: -0.20s;
+}
+
+.ticket-ball:last-child {
+    --lane-index: 2;
+    --race-duration: 6s;
+    --race-delay: -0.12s;
+}
+
+@supports (offset-path: shape(from 0 0, line to 100% 100%)) {
+    .ticket-ball {
+        inset: 0 auto auto 0;
+        offset-path: shape(
+            from calc(100% + var(--ball-size)) var(--lane-y),
+            line to var(--track-radius) var(--lane-y),
+            arc to var(--lane-x) calc(100% - var(--track-radius)) of var(--lane-radius) cw,
+            line to var(--lane-x) calc(-1 * var(--ball-size))
+        );
+        offset-rotate: 0deg;
+        offset-distance: calc(var(--ball-size) * (3 - var(--lane-index) * 0.5));
+        animation: ticket-race var(--race-duration) linear var(--race-delay) infinite;
+    }
+}
+
+@keyframes ticket-race {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+
+.ticket-field {
+    align-self: center;
+    min-width: 0;
+    font-size: var(--ticket-type);
+    font-weight: 500;
+    line-height: 1.1;
+    padding-bottom: min(2.4cqw, 4cqh);
+    border-bottom: min(0.18cqw, 0.32cqh) solid white;
+}
+
+.ticket-sport {
+    grid-area: 2 / 1 / 3 / -1;
+    width: 73%;
+}
+
+.ticket-class {
+    grid-area: 3 / 1;
+    width: 76%;
+}
+
+.ticket-date {
+    grid-area: 3 / 2;
+    width: 83%;
+}
+
+.arrows {
+    --arrow-count: 16;
+    --arrow-pitch: calc(100cqw / var(--arrow-count));
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    margin-inline: calc(-1 * var(--gutter));
+    overflow: hidden;
+    padding-top: 1.8cqh;
+}
+
+.arrows div {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--arrow-pitch) - var(--arrow-size));
+    animation: arrows-scroll 2s linear infinite;
+}
+
+.arrows div:nth-child(even) {
+    animation-direction: reverse;
+    animation-delay: -1s;
+}
+
+.arrows div::before,
+.arrows div::after {
+    content: "";
+}
+
+.arrows span,
+.arrows div::before,
+.arrows div::after {
+    flex: 0 0 var(--arrow-size);
+    aspect-ratio: 30 / 34.7143;
+    background: url("../assets/arrow-desktop.svg") center / contain no-repeat;
+}
+
+@keyframes arrows-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * var(--arrow-pitch))); }
+}
+
+/* Fifth screen: slogans are content-sized flex groups with their symbols.
+   The shoe is sized independently, while the caution band spans the panel. */
+.energy {
+    --energy-type: min(2.66cqw, 4.75cqh);
+    --energy-label-height: calc(var(--energy-type) * 1.5);
+    --energy-top: 8.3cqh;
+    --energy-bottom: 14.5cqh;
+    --contact-type: min(0.94cqw, 1.67cqh);
+}
+
+.energy-heading, .energy-ending {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.46em;
+    font-size: var(--energy-type);
+    z-index: 1;
+}
+
+.energy-heading {
+    top: var(--energy-top);
+    left: var(--gutter);
+}
+
+.energy-ending {
+    right: var(--gutter);
+    bottom: var(--energy-bottom);
+}
+
+.energy-title, .energy-end {
+    font-size: inherit;
+    min-height: var(--energy-label-height);
+    padding-inline: 0.28em;
+    white-space: nowrap;
+}
+
+.rain-symbol {
+    width: 1.18em;
+    flex: none;
+}
+
+.energy-symbol {
+    width: 0.72em;
+    order: -1;
+    flex: none;
+}
+
+.shoe-desktop {
+    position: absolute;
+    left: 50%;
+    top: 47.15%;
+    width: min(65cqw, 115.7cqh);
+    aspect-ratio: 833 / 415;
+    transform: translate(-50%, -50%);
+}
+
+.shoe-desktop img {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.shoe-pattern {
+    inset: 0;
+    width: 100%;
+}
+
+.shoe-outline {
+    left: 5.04%;
+    top: 5.54%;
+    width: 93.79%;
+}
+
+.shoe-mobile {
+    display: none;
+    position: absolute;
+}
+
+.contact {
+    position: absolute;
+    left: var(--gutter);
+    bottom: var(--energy-bottom);
+    display: flex;
+    flex-direction: column;
+    font-size: var(--contact-type);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.caution {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2.6cqh;
+    height: min(4.3cqh, 3.2cqw);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    color: var(--blue);
+}
+
+.caution-track {
+    --duration: 43s;
+    --ticker-gap: min(4cqw, 6cqh);
+    left: -2cqw;
+    font-size: min(1.25cqw, 2.25cqh);
+}
+
+.caution-track .ticker-cycle {
+    min-width: 0;
+    justify-content: flex-start;
+}
+
+/* A narrow landscape window has less room for secondary technical labels. */
+@media (max-width: 850px) and (orientation: landscape) {
+    .court-info .court-item-3, .court-info .court-item-5,
+    .court-info .court-item-7 {
+        display: none;
+    }
+
+    .arrows { --arrow-count: 10; }
+
+    .arrows span:nth-child(n+11) {
+        display: none;
+    }
+}
+
+/* Portrait composition: headings and sporting objects are arranged vertically.
+   The same formulas work for a square window as well as a tall tablet. */
+@media (max-aspect-ratio: 1/1) {
+    .panel {
+        --gutter: min(4.2cqw, 4.8cqh);
+        --small-type: min(1.56cqw, 1.65cqh);
+        --stroke: min(0.32cqw, 0.3cqh);
+    }
+
+    .hero-top, .hero-bottom {
+        --ticker-gap: min(13.3cqw, 12.5cqh);
+        left: -31cqw;
+    }
+
+    .hero-bottom {
+        bottom: 1.3cqh;
+    }
+
+    .hero-title {
+        --title-size: min(17.3cqw, 13cqh);
+        top: 5.2cqh;
+        left: var(--gutter);
+        gap: 0.8cqh;
+    }
+
+    .hero-title span + span {
+        margin-left: 2.3cqw;
+    }
+
+    .basketball {
+        left: 56%;
+        right: auto;
+        top: 54.7%;
+        width: min(79.4cqw, 60.5cqh);
+        transform: translate(-50%, -50%);
+    }
+
+    .stadium {
+        bottom: 4.1cqh;
+        left: var(--gutter);
+        width: min(40.4cqw, 30.5cqh);
+    }
+
+    .court {
+        --field-top: 3.8cqh;
+        --field-bottom: 7.3cqh;
+        --court-type: min(5.5cqw, 4.2cqh);
+        --court-label-height: calc(var(--court-type) * 1.35);
+        --court-circle: min(24.7cqw, 18.6cqh);
+        --dot-step: min(3.125cqw, 3cqh);
+    }
+
+    .court-quarter {
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: auto;
+        height: var(--stroke);
+    }
+
+    .court-quarter.left {
+        top: var(--quarter-line);
+        left: 0;
+    }
+
+    .court-quarter.right {
+        top: var(--far-quarter-line);
+        left: 0;
+    }
+
+    .court-goal {
+        width: 55%;
+        height: 20%;
+        transform: translateX(-50%);
+    }
+
+    .court-goal.left {
+        left: 50%;
+        top: 0;
+    }
+
+    .court-goal.right {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: 0;
+    }
+
+    .court .court-stadium {
+        top: var(--quarter-line);
+        bottom: auto;
+        width: max-content;
+        font-size: var(--court-type);
+    }
+
+    .court-try {
+        right: 0;
+    }
+
+    .court .court-water {
+        left: auto;
+        right: 0;
+    }
+
+    .court .court-win {
+        left: 0;
+        font-size: min(6.7cqw, 5.15cqh);
+    }
+
+
+
+
+
+.court-info {
+        font-size: min(1.43cqw, 1.25cqh);
+    }
+
+    .court-info.first .court-item-5, .court-info.first .court-item-7,
+    .court-info.second .court-item-4, .court-info.second .court-item-6 {
+        display: none;
+    }
+
+    .tennis {
+        --rain-rows: 9;
+        --rain-inset: 0px;
+        --rain-type: min(2.1cqw, 1.6cqh);
+        --rain-stroke: min(0.28cqw, 0.2cqh);
+    }
+
+    .tennis-info {
+        --ticker-gap: min(13.6cqw, 10.2cqh);
+    }
+
+    .tennis-weather, .tennis-match, .tennis-monitoring {
+        display: flex;
+    }
+
+    .tennis-session { --row: 0; }
+    .tennis-codes { --row: 1; }
+    .tennis-weather { --row: 2; animation-name: ticker-right; }
+    .tennis-surface { --row: 3; animation-name: ticker-left; }
+    .tennis-traction { --row: 4; animation-name: ticker-right; }
+    .tennis-match { --row: 5; animation-name: ticker-left; }
+    .tennis-location { --row: 6; animation-name: ticker-right; }
+    .tennis-monitoring { --row: 7; animation-name: ticker-left; }
+
+    .tennis {
+        --racket-width: min(28.2cqw, 21cqh);
+        --left-racket-x: 27.5cqw;
+        --left-racket-y: 39cqh;
+        --right-racket-x: 71.5cqw;
+        --right-racket-y: 66.5cqh;
+        --ball-width: min(12.1cqw, 9.1cqh);
+        --arc-lift: min(8cqh, 12cqw);
+    }
+
+    .admission {
+        --ticket-type: min(4.6cqw, 3.5cqh);
+        --ticket-title-size: min(7.8cqw, 6cqh);
+        --ticket-stamp-size: min(3.12cqw, 2.4cqh);
+        --ticket-padding: min(4cqw, 3.5cqh);
+        --arrow-size: min(3.9cqw, 3.4cqh);
+        --arrow-gap: min(4.8cqw, 4.6cqh);
+        padding-top: 4.2cqh;
+        padding-bottom: 4cqh;
+    }
+
+    .ticket {
+        flex-basis: 57%;
+        column-gap: min(12cqw, 10cqh);
+        border-width: min(0.52cqw, 0.4cqh);
+    }
+
+    .ticket-lines {
+        left: 50%;
+        height: 35%;
+        --track-gap: min(7cqh, 13cqw);
+        --track-stroke: min(1.25cqh, 2cqw);
+        --track-radius: min(78cqh, 95cqw);
+    }
+
+    .ticket-stamp {
+        border-width: min(0.33cqw, 0.25cqh);
+    }
+
+    .ticket-field {
+        padding-bottom: min(1.8cqw, 1.5cqh);
+        border-bottom-width: min(0.26cqw, 0.2cqh);
+    }
+
+    .ticket-sport {
+        width: 100%;
+    }
+
+    .ticket-class {
+        width: 86%;
+    }
+
+    .arrows {
+        --arrow-count: 10;
+        padding-top: 2cqh;
+    }
+
+    .arrows span,
+    .arrows div::before,
+    .arrows div::after {
+        background-image: url("../assets/arrow-tablet.svg");
+    }
+
+    .arrows span:nth-child(n+11) {
+        display: none;
+    }
+
+    .energy {
+        --energy-type: min(5.6cqw, 4.2cqh);
+        --energy-top: 8.4cqh;
+        --energy-bottom: 18.7cqh;
+        --contact-type: min(2.1cqw, 1.6cqh);
+    }
+
+    .energy-heading, .energy-ending {
+        gap: 0.4em;
+    }
+
+    .shoe-desktop {
+        display: none;
+    }
+
+    .shoe-mobile {
+        display: block;
+        left: 58%;
+        top: 45.9%;
+        width: min(97.5cqw, 73.1cqh);
+        transform: translate(-50%, -50%) rotate(-24deg);
+    }
+
+    .contact {
+        display: contents;
+    }
+
+    .contact span {
+        position: absolute;
+        font-size: var(--contact-type);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .contact .site {
+        top: calc(var(--energy-top) + var(--energy-label-height) + 0.3cqh);
+        left: var(--gutter);
+    }
+
+    .contact .address {
+        right: var(--gutter);
+        top: calc(100cqh - var(--energy-bottom) + 0.3cqh);
+        max-width: 85%;
+    }
+
+    .caution {
+        bottom: 1.4cqh;
+        height: min(4.1cqw, 3.1cqh);
+    }
+
+    .caution-track {
+        font-size: min(2.08cqw, 1.57cqh);
+    }
+}
+
+/* On narrow portrait screens the ticket fields stack and the illustration
+   follows a steeper diagonal, while all dimensions remain fluid. */
+@media (max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1) {
+    .panel {
+        --gutter: min(4.6cqw, 3.2cqh);
+        --small-type: min(2.56cqw, 1.45cqh);
+        --stroke: min(0.42cqw, 0.23cqh);
+    }
+
+    .hero-top, .hero-bottom {
+        --ticker-gap: min(14.8cqw, 8.5cqh);
+        left: -45cqw;
+    }
+
+    .hero-top { top: 0.45cqh; }
+    .hero-bottom { bottom: 1.9cqh; }
+
+    .hero-title {
+        --title-size: min(20cqw, 9.3cqh);
+        top: 5.7cqh;
+    }
+
+    .basketball {
+        left: 50%;
+        top: 53.7%;
+        width: min(94cqw, 44cqh);
+    }
+
+    .stadium {
+        bottom: 9.8cqh;
+        width: min(57.7cqw, 26.7cqh);
+    }
+
+    .court {
+        --field-top: 4.25cqh;
+        --field-bottom: 7.95cqh;
+        --court-type: min(6.41cqw, 3.05cqh);
+        --court-label-height: calc(var(--court-type) * 1.2);
+        --court-circle: min(30.8cqw, 14.3cqh);
+        --dot-step: min(6.15cqw, 3.2cqh);
+    }
+
+    .court .court-win {
+        font-size: var(--court-type);
+    }
+
+
+
+
+
+.court-info {
+        font-size: min(2.2cqw, 1.1cqh);
+    }
+
+    .court-info.first .court-item-3, .court-info.first .court-item-6,
+    .court-info.first .court-item-8, .court-info.second .court-item-2,
+    .court-info.second .court-item-3, .court-info.second .court-item-7 {
+        display: none;
+    }
+
+    .tennis {
+        --rain-rows: 8;
+        --rain-type: min(3.08cqw, 1.65cqh);
+        --rain-stroke: min(0.52cqw, 0.25cqh);
+    }
+
+    .tennis-info {
+        --ticker-gap: min(16.4cqw, 8cqh);
+        left: -40cqw;
+    }
+
+    .tennis-monitoring {
+        display: none;
+    }
+
+    .tennis {
+        --racket-width: min(37.7cqw, 17.4cqh);
+        --left-racket-x: 34cqw;
+        --left-racket-y: 30.7cqh;
+        --right-racket-x: 67cqw;
+        --right-racket-y: 66.2cqh;
+        --ball-width: min(14.9cqw, 6.9cqh);
+        --arc-lift: min(6.5cqh, 10cqw);
+    }
+
+    .admission {
+        --ticket-type: min(6.15cqw, 3cqh);
+        --ticket-title-size: min(10.8cqw, 5.1cqh);
+        --ticket-stamp-size: min(4.36cqw, 2.1cqh);
+        --ticket-padding: min(4.35cqw, 3cqh);
+        --arrow-size: min(5.44cqw, 2.91cqh);
+        --arrow-gap: min(6cqw, 3cqh);
+        padding-top: 4cqh;
+        padding-bottom: 5cqh;
+    }
+
+    .ticket {
+        flex-basis: 57%;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: 1.55fr 1fr 1fr 1fr;
+        column-gap: min(4cqw, 2cqh);
+        border-width: min(0.77cqw, 0.36cqh);
+    }
+
+    .ticket-title {
+        padding-inline: 0.10em;
+    }
+
+    .ticket-stamp {
+        padding-inline: 0.75em;
+    }
+
+    .ticket-lines {
+        left: 52%;
+        height: 34%;
+        --track-gap: min(5.8cqh, 13cqw);
+        --track-stroke: min(1cqh, 2cqw);
+        --track-radius: min(72cqh, 95cqw);
+    }
+
+    .ticket-field {
+        width: 100%;
+        padding-bottom: 1.6cqh;
+        border-bottom-width: min(0.38cqw, 0.18cqh);
+    }
+
+    .ticket-class { grid-area: 3 / 1 / 4 / -1; }
+    .ticket-date { grid-area: 4 / 1 / 5 / -1; }
+
+    .arrows { --arrow-count: 7; }
+
+    .arrows span,
+    .arrows div::before,
+    .arrows div::after {
+        background-image: url("../assets/arrow-phone.svg");
+    }
+
+    .arrows span:nth-child(n+8) {
+        display: none;
+    }
+
+    .energy {
+        --energy-type: min(7.18cqw, 3.35cqh);
+        --energy-top: 10.55cqh;
+        --energy-bottom: 20cqh;
+        --contact-type: min(3.08cqw, 1.55cqh);
+    }
+
+    .energy-heading, .energy-ending {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        gap: 0.28em;
+    }
+
+    .shoe-mobile {
+        left: 72%;
+        top: 43.1%;
+        width: min(128.7cqw, 59.5cqh);
+        transform: translate(-50%, -50%) rotate(-53deg);
+    }
+
+    .contact .address {
+        top: calc(var(--energy-top) + var(--energy-label-height) + 0.3cqh);
+        left: var(--gutter);
+        right: auto;
+        max-width: calc(100% - 2 * var(--gutter));
+    }
+
+    .contact .site {
+        top: calc(100cqh - var(--energy-bottom) + 0.3cqh);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .caution {
+        bottom: 1.65cqh;
+        height: min(5.9cqw, 2.75cqh);
+    }
+
+    .caution-track {
+        left: -110cqw;
+        font-size: min(3.33cqw, 1.55cqh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .basketball-art { transition: none; }
+    .arrows div, .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball, .court-typing, .court-typing::after {
+        animation: none;
+    }
+    .court-typing { --typed-characters: var(--letters); }
+    .court-typing::after { opacity: 0; }
+}
