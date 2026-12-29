@@ -1,0 +1,199 @@
+/* Fourth screen: the ticket is a content grid, and the remaining space is
+   distributed among six rows of arrows. */
+.admission {
+    --ticket-type: min(2.4cqw, 4.25cqh);
+    --ticket-title-size: min(4cqw, 7cqh);
+    --ticket-stamp-size: min(2.15cqw, 3.85cqh);
+    --ticket-padding: min(3.2cqw, 5.4cqh);
+    --arrow-size: min(2.35cqw, 4.8cqh);
+    --arrow-gap: min(2.8cqw, 6cqh);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: min(1.5cqh, 1.2cqw) var(--gutter) min(2.2cqh, 1.1cqw);
+}
+
+.ticket {
+    position: relative;
+    flex: 0 0 54%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr 1fr;
+    column-gap: min(12cqw, 16cqh);
+    padding: var(--ticket-padding);
+    border: min(0.45cqw, 0.8cqh) solid white;
+    overflow: hidden;
+}
+
+.ticket-title, .ticket-stamp, .ticket-field {
+    position: relative;
+    z-index: 1;
+}
+
+.ticket-title {
+    grid-area: 1 / 1;
+    align-self: start;
+    font-size: var(--ticket-title-size);
+    padding: 0.02em 0.10em;
+}
+
+.ticket-stamp {
+    grid-area: 1 / 2;
+    justify-self: end;
+    align-self: start;
+    padding: 0.42em 1.1em;
+    border: min(0.24cqw, 0.43cqh) solid white;
+    font-size: var(--ticket-stamp-size);
+    font-weight: 700;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* Concentric bends share a center, so the lanes remain equally spaced. */
+.ticket-lines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 34%;
+    height: 46%;
+    container-type: size;
+    pointer-events: none;
+    --track-gap: min(9.5cqh, 13cqw);
+    --track-stroke: min(1.8cqh, 2cqw);
+    --track-radius: min(84cqh, 95cqw);
+}
+
+.ticket-lane {
+    --track-offset: calc(var(--track-index) * var(--track-gap));
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: var(--track-offset);
+    height: calc(100% - var(--track-offset));
+    border-left: var(--track-stroke) solid white;
+    border-bottom: var(--track-stroke) solid white;
+    border-bottom-left-radius: calc(var(--track-radius) - var(--track-offset));
+}
+
+.ticket-lane:nth-child(1) { --track-index: 0; }
+.ticket-lane:nth-child(2) { --track-index: 1; }
+.ticket-lane:nth-child(3) { --track-index: 2; }
+.ticket-lane:nth-child(4) { --track-index: 3; }
+/* Each ball follows the center of the gap between two concentric lanes. */
+.ticket-ball {
+    --lane-index: 0;
+    --ball-size: calc(var(--track-gap) * 0.62);
+    --lane-x: calc((var(--lane-index) + 0.5) * var(--track-gap) + var(--track-stroke) / 2);
+    --lane-y: calc(100% - var(--lane-x));
+    --lane-radius: calc(var(--track-radius) - var(--lane-x));
+    --race-duration: 5.4s;
+    --race-delay: -0.28s;
+    position: absolute;
+    top: calc(var(--lane-y) - var(--ball-size) / 2);
+    right: calc(var(--ball-size) * (2 - var(--lane-index) * 0.5));
+    width: var(--ball-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.ticket-ball:nth-last-child(2) {
+    --lane-index: 1;
+    --race-duration: 5.7s;
+    --race-delay: -0.20s;
+}
+
+.ticket-ball:last-child {
+    --lane-index: 2;
+    --race-duration: 6s;
+    --race-delay: -0.12s;
+}
+
+@supports (offset-path: shape(from 0 0, line to 100% 100%)) {
+    .ticket-ball {
+        inset: 0 auto auto 0;
+        offset-path: shape(
+            from calc(100% + var(--ball-size)) var(--lane-y),
+            line to var(--track-radius) var(--lane-y),
+            arc to var(--lane-x) calc(100% - var(--track-radius)) of var(--lane-radius) cw,
+            line to var(--lane-x) calc(-1 * var(--ball-size))
+        );
+        offset-rotate: 0deg;
+        offset-distance: calc(var(--ball-size) * (3 - var(--lane-index) * 0.5));
+        animation: ticket-race var(--race-duration) linear var(--race-delay) infinite;
+    }
+}
+
+@keyframes ticket-race {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+
+.ticket-field {
+    align-self: center;
+    min-width: 0;
+    font-size: var(--ticket-type);
+    font-weight: 500;
+    line-height: 1.1;
+    padding-bottom: min(2.4cqw, 4cqh);
+    border-bottom: min(0.18cqw, 0.32cqh) solid white;
+}
+
+.ticket-sport {
+    grid-area: 2 / 1 / 3 / -1;
+    width: 73%;
+}
+
+.ticket-class {
+    grid-area: 3 / 1;
+    width: 76%;
+}
+
+.ticket-date {
+    grid-area: 3 / 2;
+    width: 83%;
+}
+
+.arrows {
+    --arrow-count: 16;
+    --arrow-pitch: calc(100cqw / var(--arrow-count));
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    margin-inline: calc(-1 * var(--gutter));
+    overflow: hidden;
+    padding-top: 1.8cqh;
+}
+
+.arrows div {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--arrow-pitch) - var(--arrow-size));
+    animation: arrows-scroll 2s linear infinite;
+}
+
+.arrows div:nth-child(even) {
+    animation-direction: reverse;
+    animation-delay: -1s;
+}
+
+.arrows div::before,
+.arrows div::after {
+    content: "";
+}
+
+.arrows span,
+.arrows div::before,
+.arrows div::after {
+    flex: 0 0 var(--arrow-size);
+    aspect-ratio: 30 / 34.7143;
+    background: url("../assets/arrow-desktop.svg") center / contain no-repeat;
+}
+
+@keyframes arrows-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-1 * var(--arrow-pitch))); }
+}

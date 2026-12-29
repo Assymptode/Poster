@@ -1,0 +1,88 @@
+/* First screen: the title, ball and stadium have independent anchors. */
+.hero {
+    --hero-inset: max(0px, calc((100cqw - 180cqh) / 5));
+}
+.hero-top, .hero-bottom {
+    --duration: 50s;
+    left: -20cqw;
+    z-index: 3;
+}
+
+.hero-top {
+    top: 0;
+    animation-name: ticker-right;
+}
+
+.hero-bottom {
+    bottom: 0;
+}
+
+.hero-title {
+    --title-size: min(12.1cqw, 24cqh, calc(19.4cqh + var(--hero-inset) * 0.3));
+    position: absolute;
+    top: 3cqh;
+    left: var(--hero-inset);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.7cqh;
+    font-size: var(--title-size);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.10em;
+}
+
+.hero-title span {
+    display: block;
+    width: max-content;
+    padding: 0.025em 0.10em 0.04em;
+    border: 0.03em solid var(--blue);
+    color: var(--blue);
+    background: var(--white);
+}
+
+.hero-title span + span {
+    margin-left: 1.8cqw;
+}
+
+.basketball {
+    position: absolute;
+    right: calc(1.8cqw + var(--hero-inset));
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(59cqw, 94cqh);
+    aspect-ratio: 750.447 / 762.605;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.basketball:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: -3px;
+}
+
+.basketball-art {
+    position: absolute;
+    left: -3.94%;
+    top: 0.67%;
+    width: 108.18%;
+    transform-origin: 49.87% 48.7%;
+    transform: rotate(720deg);
+    transition: transform 1.8s cubic-bezier(0.55, 0, 0.45, 1);
+}
+
+.basketball:active .basketball-art {
+    transform: rotate(0deg);
+    transition: none;
+}
+
+.stadium {
+    position: absolute;
+    bottom: 7cqh;
+    left: calc(var(--gutter) + var(--hero-inset));
+    width: min(33cqw, 52.5cqh);
+}

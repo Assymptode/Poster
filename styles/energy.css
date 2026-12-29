@@ -1,0 +1,113 @@
+/* Fifth screen: slogans are content-sized flex groups with their symbols.
+   The shoe is sized independently, while the caution band spans the panel. */
+.energy {
+    --energy-type: min(2.66cqw, 4.75cqh);
+    --energy-label-height: calc(var(--energy-type) * 1.5);
+    --energy-top: 8.3cqh;
+    --energy-bottom: 14.5cqh;
+    --contact-type: min(0.94cqw, 1.67cqh);
+}
+
+.energy-heading, .energy-ending {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.46em;
+    font-size: var(--energy-type);
+    z-index: 1;
+}
+
+.energy-heading {
+    top: var(--energy-top);
+    left: var(--gutter);
+}
+
+.energy-ending {
+    right: var(--gutter);
+    bottom: var(--energy-bottom);
+}
+
+.energy-title, .energy-end {
+    font-size: inherit;
+    min-height: var(--energy-label-height);
+    padding-inline: 0.28em;
+    white-space: nowrap;
+}
+
+.rain-symbol {
+    width: 1.18em;
+    flex: none;
+}
+
+.energy-symbol {
+    width: 0.72em;
+    order: -1;
+    flex: none;
+}
+
+.shoe-desktop {
+    position: absolute;
+    left: 50%;
+    top: 47.15%;
+    width: min(65cqw, 115.7cqh);
+    aspect-ratio: 833 / 415;
+    transform: translate(-50%, -50%);
+}
+
+.shoe-desktop img {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.shoe-pattern {
+    inset: 0;
+    width: 100%;
+}
+
+.shoe-outline {
+    left: 5.04%;
+    top: 5.54%;
+    width: 93.79%;
+}
+
+.shoe-mobile {
+    display: none;
+    position: absolute;
+}
+
+.contact {
+    position: absolute;
+    left: var(--gutter);
+    bottom: var(--energy-bottom);
+    display: flex;
+    flex-direction: column;
+    font-size: var(--contact-type);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.caution {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2.6cqh;
+    height: min(4.3cqh, 3.2cqw);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    color: var(--blue);
+}
+
+.caution-track {
+    --duration: 43s;
+    --ticker-gap: min(4cqw, 6cqh);
+    left: -2cqw;
+    font-size: min(1.25cqw, 2.25cqh);
+}
+
+.caution-track .ticker-cycle {
+    min-width: 0;
+    justify-content: flex-start;
+}
