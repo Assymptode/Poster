@@ -1,3 +1,4 @@
+/* Общие стили и компоненты */
 :root {
     --blue: #0000a8;
     --white: #fff;
@@ -95,7 +96,7 @@ body {
     to { transform: translateX(0); }
 }
 
-/* First screen: the title, ball and stadium have independent anchors. */
+/* Экран 1. Заголовок, баскетбольный мяч и стадион. */
 .hero {
     --hero-inset: max(0px, calc((100cqw - 180cqh) / 5));
 }
@@ -184,8 +185,7 @@ body {
     width: min(33cqw, 52.5cqh);
 }
 
-/* Second screen: the court stretches to its available area; the court lines
-   and labels share a coordinate system based on the court's actual bounds. */
+/* Экран 2. Спортивное поле и анимированные надписи. */
 .court {
     --field-top: min(2.2cqw, 3.8cqh);
     --field-bottom: min(2.2cqw, 3.8cqh);
@@ -203,7 +203,7 @@ body {
     --far-quarter-line: 75%;
     --half-line: 50%;
     --goal-width: 20.6%;
-    box-shadow: inset 0 0 0 var(--stroke) white;
+    box-shadow: inset 0 0 0 var(--stroke) var(--white);
 }
 
 .court-grid::before {
@@ -212,7 +212,7 @@ body {
     inset: var(--stroke);
     background-image: repeating-linear-gradient(to right,
         transparent 0 calc(var(--dot-step) / 2),
-        white calc(var(--dot-step) / 2) calc(var(--dot-step) / 2 + var(--dot-size)),
+        var(--white) calc(var(--dot-step) / 2) calc(var(--dot-step) / 2 + var(--dot-size)),
         transparent calc(var(--dot-step) / 2 + var(--dot-size)) var(--dot-step));
     mask-image: repeating-linear-gradient(to bottom,
         transparent 0 calc(var(--dot-step) / 2),
@@ -224,7 +224,7 @@ body {
    Single filled rules avoid rounding differences from percentage borders. */
 .court-quarter, .court-half {
     position: absolute;
-    background: white;
+    background: var(--white);
 }
 
 .court-quarter {
@@ -250,7 +250,7 @@ body {
 
 .court-goal {
     position: absolute;
-    border: var(--stroke) solid white;
+    border: var(--stroke) solid var(--white);
     top: var(--half-line);
     width: var(--goal-width);
     height: 50%;
@@ -326,8 +326,6 @@ body {
     padding-block: 0.06em;
 }
 
-
-
 @property --typed-characters {
     syntax: "<integer>";
     inherits: true;
@@ -379,6 +377,7 @@ body {
 
 .court-character > span {
     min-width: 0;
+    min-inline-size: 0;
     overflow: hidden;
     white-space: pre;
 }
@@ -399,28 +398,6 @@ body {
     display: inline-flex;
     align-items: center;
     flex: none;
-}
-
-.court-water @container typing style(--typed-characters: 0) { .court-character:nth-child(n+1) { display: none; } }
-@container typing style(--typed-characters: 1) { .court-character:nth-child(n+2) { display: none; } }
-@container typing style(--typed-characters: 2) { .court-character:nth-child(n+3) { display: none; } }
-@container typing style(--typed-characters: 3) { .court-character:nth-child(n+4) { display: none; } }
-@container typing style(--typed-characters: 4) { .court-character:nth-child(n+5) { display: none; } }
-@container typing style(--typed-characters: 5) { .court-character:nth-child(n+6) { display: none; } }
-@container typing style(--typed-characters: 6) { .court-character:nth-child(n+7) { display: none; } }
-@container typing style(--typed-characters: 7) { .court-character:nth-child(n+8) { display: none; } }
-@container typing style(--typed-characters: 8) { .court-character:nth-child(n+9) { display: none; } }
-@container typing style(--typed-characters: 9) { .court-character:nth-child(n+10) { display: none; } }
-@container typing style(--typed-characters: 10) { .court-character:nth-child(n+11) { display: none; } }
-@container typing style(--typed-characters: 11) { .court-character:nth-child(n+12) { display: none; } }
-@container typing style(--typed-characters: 12) { .court-character:nth-child(n+13) { display: none; } }
-@container typing style(--typed-characters: 13) { .court-character:nth-child(n+14) { display: none; } }
-@container typing style(--typed-characters: 14) { .court-character:nth-child(n+15) { display: none; } }
-@container typing style(--typed-characters: 15) { .court-character:nth-child(n+16) { display: none; } }
-@container typing style(--typed-characters: 16) { .court-character:nth-child(n+17) { display: none; } }
-
-.court-character > span {
-    min-inline-size: 0;
 }
 
 .court-water .court-typing::after {
@@ -473,8 +450,7 @@ body {
     bottom: calc(var(--field-bottom) * 0.10);
 }
 
-/* Third screen: rain pitch is derived from the available height. Text lives
-   in the same interval grid, so every line stays inside a rain gap. */
+/* Экран 3. Дождь, бегущие строки и движение теннисного мяча. */
 .tennis {
     --rain-rows: 6;
     --rain-inset: 1.8cqh;
@@ -506,7 +482,7 @@ body {
     inset: var(--rain-inset) 0;
     background-image: linear-gradient(118deg,
         transparent calc(50% - var(--rain-stroke) / 2),
-        white calc(50% - var(--rain-stroke) / 2)
+        var(--white) calc(50% - var(--rain-stroke) / 2)
               calc(50% + var(--rain-stroke) / 2),
         transparent calc(50% + var(--rain-stroke) / 2));
     background-size: var(--rain-step) var(--rain-pitch);
@@ -647,8 +623,7 @@ body {
     13%, 100% { transform: rotate(0); }
 }
 
-/* Fourth screen: the ticket is a content grid, and the remaining space is
-   distributed among six rows of arrows. */
+/* Экран 4. Билет, бегущие дорожки и стрелки. */
 .admission {
     --ticket-type: min(2.4cqw, 4.25cqh);
     --ticket-title-size: min(4cqw, 7cqh);
@@ -670,7 +645,7 @@ body {
     grid-template-rows: 1fr 1fr 1fr;
     column-gap: min(12cqw, 16cqh);
     padding: var(--ticket-padding);
-    border: min(0.45cqw, 0.8cqh) solid white;
+    border: min(0.45cqw, 0.8cqh) solid var(--white);
     overflow: hidden;
 }
 
@@ -691,7 +666,7 @@ body {
     justify-self: end;
     align-self: start;
     padding: 0.42em 1.1em;
-    border: min(0.24cqw, 0.43cqh) solid white;
+    border: min(0.24cqw, 0.43cqh) solid var(--white);
     font-size: var(--ticket-stamp-size);
     font-weight: 700;
     white-space: nowrap;
@@ -719,8 +694,8 @@ body {
     right: 0;
     left: var(--track-offset);
     height: calc(100% - var(--track-offset));
-    border-left: var(--track-stroke) solid white;
-    border-bottom: var(--track-stroke) solid white;
+    border-left: var(--track-stroke) solid var(--white);
+    border-bottom: var(--track-stroke) solid var(--white);
     border-bottom-left-radius: calc(var(--track-radius) - var(--track-offset));
 }
 
@@ -785,7 +760,7 @@ body {
     font-weight: 500;
     line-height: 1.1;
     padding-bottom: min(2.4cqw, 4cqh);
-    border-bottom: min(0.18cqw, 0.32cqh) solid white;
+    border-bottom: min(0.18cqw, 0.32cqh) solid var(--white);
 }
 
 .ticket-sport {
@@ -847,8 +822,7 @@ body {
     to { transform: translateX(calc(-1 * var(--arrow-pitch))); }
 }
 
-/* Fifth screen: slogans are content-sized flex groups with their symbols.
-   The shoe is sized independently, while the caution band spans the panel. */
+/* Экран 5. Финальный слоган, кроссовок и контакты. */
 .energy {
     --energy-type: min(2.66cqw, 4.75cqh);
     --energy-label-height: calc(var(--energy-type) * 1.5);
@@ -961,7 +935,7 @@ body {
     justify-content: flex-start;
 }
 
-/* A narrow landscape window has less room for secondary technical labels. */
+/* Адаптация: узкий горизонтальный экран. */
 @media (max-width: 850px) and (orientation: landscape) {
     .court-info .court-item-3, .court-info .court-item-5,
     .court-info .court-item-7 {
@@ -975,8 +949,7 @@ body {
     }
 }
 
-/* Portrait composition: headings and sporting objects are arranged vertically.
-   The same formulas work for a square window as well as a tall tablet. */
+/* Адаптация: квадратный и вертикальный экран. */
 @media (max-aspect-ratio: 1/1) {
     .panel {
         --gutter: min(4.2cqw, 4.8cqh);
@@ -1084,11 +1057,7 @@ body {
         font-size: min(6.7cqw, 5.15cqh);
     }
 
-
-
-
-
-.court-info {
+    .court-info {
         font-size: min(1.43cqw, 1.25cqh);
     }
 
@@ -1102,6 +1071,14 @@ body {
         --rain-inset: 0px;
         --rain-type: min(2.1cqw, 1.6cqh);
         --rain-stroke: min(0.28cqw, 0.2cqh);
+
+        --racket-width: min(28.2cqw, 21cqh);
+        --left-racket-x: 27.5cqw;
+        --left-racket-y: 39cqh;
+        --right-racket-x: 71.5cqw;
+        --right-racket-y: 66.5cqh;
+        --ball-width: min(12.1cqw, 9.1cqh);
+        --arc-lift: min(8cqh, 12cqw);
     }
 
     .tennis-info {
@@ -1120,16 +1097,6 @@ body {
     .tennis-match { --row: 5; animation-name: ticker-left; }
     .tennis-location { --row: 6; animation-name: ticker-right; }
     .tennis-monitoring { --row: 7; animation-name: ticker-left; }
-
-    .tennis {
-        --racket-width: min(28.2cqw, 21cqh);
-        --left-racket-x: 27.5cqw;
-        --left-racket-y: 39cqh;
-        --right-racket-x: 71.5cqw;
-        --right-racket-y: 66.5cqh;
-        --ball-width: min(12.1cqw, 9.1cqh);
-        --arc-lift: min(8cqh, 12cqw);
-    }
 
     .admission {
         --ticket-type: min(4.6cqw, 3.5cqh);
@@ -1243,8 +1210,7 @@ body {
     }
 }
 
-/* On narrow portrait screens the ticket fields stack and the illustration
-   follows a steeper diagonal, while all dimensions remain fluid. */
+/* Адаптация: узкий вертикальный экран. */
 @media (max-aspect-ratio: 3/5), (max-width: 599px) and (max-aspect-ratio: 1/1) {
     .panel {
         --gutter: min(4.6cqw, 3.2cqh);
@@ -1289,11 +1255,7 @@ body {
         font-size: var(--court-type);
     }
 
-
-
-
-
-.court-info {
+    .court-info {
         font-size: min(2.2cqw, 1.1cqh);
     }
 
@@ -1307,6 +1269,14 @@ body {
         --rain-rows: 8;
         --rain-type: min(3.08cqw, 1.65cqh);
         --rain-stroke: min(0.52cqw, 0.25cqh);
+
+        --racket-width: min(37.7cqw, 17.4cqh);
+        --left-racket-x: 34cqw;
+        --left-racket-y: 30.7cqh;
+        --right-racket-x: 67cqw;
+        --right-racket-y: 66.2cqh;
+        --ball-width: min(14.9cqw, 6.9cqh);
+        --arc-lift: min(6.5cqh, 10cqw);
     }
 
     .tennis-info {
@@ -1316,16 +1286,6 @@ body {
 
     .tennis-monitoring {
         display: none;
-    }
-
-    .tennis {
-        --racket-width: min(37.7cqw, 17.4cqh);
-        --left-racket-x: 34cqw;
-        --left-racket-y: 30.7cqh;
-        --right-racket-x: 67cqw;
-        --right-racket-y: 66.2cqh;
-        --ball-width: min(14.9cqw, 6.9cqh);
-        --arc-lift: min(6.5cqh, 10cqw);
     }
 
     .admission {
@@ -1429,6 +1389,7 @@ body {
     }
 }
 
+/* Уменьшение движения по системной настройке пользователя. */
 @media (prefers-reduced-motion: reduce) {
     .basketball-art { transition: none; }
     .arrows div, .ticker, .tennis-ball, .tennis-ball img, .racket img, .ticket-ball, .court-typing, .court-typing::after {
